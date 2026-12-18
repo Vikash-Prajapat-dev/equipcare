@@ -1,0 +1,50 @@
+name: equipcare
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3007:3007"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://equipcare:change-me@db:5432/equipcare}
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      APP_URL: ${APP_URL:-http://localhost:3007}
+      UPLOAD_DIR: ${UPLOAD_DIR:-/data/uploads}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3007/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  # Not published to the network: only the app reaches the database.
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: equipcare
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: equipcare
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U equipcare -d equipcare"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+  uploads:

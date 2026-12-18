@@ -1,0 +1,16 @@
+{
+  "app": {
+    "name": "EquipCare",
+    "tagline": "Every device working. Every service on time."
+  },
+  "language": {
+    "label": "Language"
+  },
+  "status": {
+    "title": "System status",
+    "appRunning": "App is running",
+    "databaseOk": "Database is connected",
+    "databaseDown": "Database is not reachable",
+    "note": "Setup is in progress. Login, equipment and tickets arrive in the next phases."
+  }
+}

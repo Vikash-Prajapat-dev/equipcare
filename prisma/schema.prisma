@@ -1,0 +1,300 @@
+// EquipCare data model (SPEC.md section 4). Additions are listed in DECISIONS.md.
+// Nothing is ever deleted: every relation is Restrict, and database triggers in
+// the first migration block DELETE on history tables.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  ENGINEER
+  HOD
+}
+
+enum RiskClass {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum AssetStatus {
+  IN_SERVICE
+  UNDER_REPAIR
+  OUT_OF_SERVICE
+  DECOMMISSIONED
+}
+
+enum ScheduleKind {
+  PM
+  CALIBRATION
+}
+
+enum IntervalUnit {
+  DAYS
+  MONTHS
+}
+
+enum TicketStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  WAITING_PARTS
+  RESOLVED
+  CLOSED
+}
+
+enum Urgency {
+  LOW
+  NORMAL
+  HIGH
+  CRITICAL
+}
+
+enum WorkKind {
+  REPAIR
+  PM
+  CALIBRATION
+}
+
+model Hospital {
+  id       String @id @default(cuid())
+  name     String
+  settings Json   @default("{}")
+
+  @@map("hospital")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  phone        String   @unique
+  passwordHash String   @map("password_hash")
+  role         Role
+  departmentId String?  @map("department_id")
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  department      Department?   @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  assignedTickets Ticket[]      @relation("assignee")
+  ticketEvents    TicketEvent[]
+  workOrders      WorkOrder[]
+  auditLogs       AuditLog[]
+
+  @@map("user")
+}
+
+model Department {
+  id   String @id @default(cuid())
+  name String @unique
+
+  locations Location[]
+  users     User[]
+  assets    Asset[]
+
+  @@map("department")
+}
+
+model Location {
+  id           String @id @default(cuid())
+  departmentId String @map("department_id")
+  name         String
+
+  department Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  assets     Asset[]
+
+  @@unique([departmentId, name])
+  @@map("location")
+}
+
+model Vendor {
+  id    String  @id @default(cuid())
+  name  String  @unique
+  phone String
+  email String?
+  notes String?
+
+  assets Asset[]
+
+  @@map("vendor")
+}
+
+model Category {
+  id             String    @id @default(cuid())
+  name           String    @unique
+  defaultPmDays  Int?      @map("default_pm_days")
+  defaultCalDays Int?      @map("default_cal_days")
+  riskClass      RiskClass @map("risk_class")
+
+  assets Asset[]
+
+  @@map("category")
+}
+
+model Asset {
+  id           String      @id @default(cuid())
+  tag          String      @unique
+  name         String
+  make         String
+  model        String
+  serial       String
+  categoryId   String      @map("category_id")
+  departmentId String      @map("department_id")
+  locationId   String      @map("location_id")
+  vendorId     String?     @map("vendor_id")
+  purchaseDate DateTime?   @map("purchase_date") @db.Date
+  costPaise    BigInt?     @map("cost_paise")
+  warrantyEnd  DateTime?   @map("warranty_end") @db.Date
+  amcEnd       DateTime?   @map("amc_end") @db.Date
+  riskClass    RiskClass   @map("risk_class")
+  status       AssetStatus @default(IN_SERVICE)
+  photoUrl     String?     @map("photo_url")
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  category      Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  department    Department     @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  location      Location       @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  vendor        Vendor?        @relation(fields: [vendorId], references: [id], onDelete: Restrict)
+  schedules     Schedule[]
+  tickets       Ticket[]
+  workOrders    WorkOrder[]
+  statusPeriods StatusPeriod[]
+
+  @@index([departmentId])
+  @@index([categoryId])
+  @@index([status])
+  @@map("asset")
+}
+
+model Schedule {
+  id            String       @id @default(cuid())
+  assetId       String       @map("asset_id")
+  kind          ScheduleKind
+  intervalValue Int          @map("interval_value")
+  intervalUnit  IntervalUnit @map("interval_unit")
+  checklist     Json         @default("[]")
+  lastDone      DateTime?    @map("last_done") @db.Date
+  nextDue       DateTime     @map("next_due") @db.Date
+  active        Boolean      @default(true)
+
+  asset      Asset       @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  workOrders WorkOrder[]
+
+  @@index([assetId])
+  @@index([nextDue])
+  @@map("schedule")
+}
+
+model Ticket {
+  id            String       @id @default(cuid())
+  number        Int          @unique @default(autoincrement())
+  assetId       String       @map("asset_id")
+  reporterName  String?      @map("reporter_name")
+  reporterPhone String?      @map("reporter_phone")
+  problem       String
+  urgency       Urgency      @default(NORMAL)
+  status        TicketStatus @default(OPEN)
+  assignedToId  String?      @map("assigned_to")
+  openedAt      DateTime     @default(now()) @map("opened_at") @db.Timestamptz(3)
+  resolvedAt    DateTime?    @map("resolved_at") @db.Timestamptz(3)
+  closedAt      DateTime?    @map("closed_at") @db.Timestamptz(3)
+  resolution    String?
+  photoUrl      String?      @map("photo_url")
+
+  asset      Asset         @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  assignedTo User?         @relation("assignee", fields: [assignedToId], references: [id], onDelete: Restrict)
+  events     TicketEvent[]
+  workOrders WorkOrder[]
+
+  @@index([assetId, openedAt])
+  @@index([status])
+  @@map("ticket")
+}
+
+/// Append-only log of every ticket status move.
+model TicketEvent {
+  id          String        @id @default(cuid())
+  ticketId    String        @map("ticket_id")
+  fromStatus  TicketStatus? @map("from_status")
+  toStatus    TicketStatus  @map("to_status")
+  actorUserId String?       @map("actor_user_id")
+  note        String?
+  at          DateTime      @default(now()) @db.Timestamptz(3)
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Restrict)
+  actor  User?  @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([ticketId, at])
+  @@map("ticket_event")
+}
+
+model WorkOrder {
+  id              String   @id @default(cuid())
+  assetId         String   @map("asset_id")
+  ticketId        String?  @map("ticket_id")
+  scheduleId      String?  @map("schedule_id")
+  kind            WorkKind
+  doneById        String   @map("done_by")
+  doneAt          DateTime @map("done_at") @db.Timestamptz(3)
+  checklistResult Json     @default("[]") @map("checklist_result")
+  costPaise       BigInt   @default(0) @map("cost_paise")
+  notes           String   @default("")
+  reportUrl       String?  @map("report_url")
+
+  asset    Asset     @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  ticket   Ticket?   @relation(fields: [ticketId], references: [id], onDelete: Restrict)
+  schedule Schedule? @relation(fields: [scheduleId], references: [id], onDelete: Restrict)
+  doneBy   User      @relation(fields: [doneById], references: [id], onDelete: Restrict)
+  parts    Part[]
+
+  @@index([assetId, doneAt])
+  @@map("work_order")
+}
+
+model Part {
+  id          String @id @default(cuid())
+  workOrderId String @map("work_order_id")
+  name        String
+  qty         Int
+  costPaise   BigInt @map("cost_paise")
+
+  workOrder WorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Restrict)
+
+  @@index([workOrderId])
+  @@map("part")
+}
+
+model StatusPeriod {
+  id      String      @id @default(cuid())
+  assetId String      @map("asset_id")
+  status  AssetStatus
+  fromAt  DateTime    @map("from_at") @db.Timestamptz(3)
+  toAt    DateTime?   @map("to_at") @db.Timestamptz(3)
+
+  asset Asset @relation(fields: [assetId], references: [id], onDelete: Restrict)
+
+  @@index([assetId, fromAt])
+  @@map("status_period")
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String?  @map("actor_user_id")
+  action      String
+  entity      String
+  entityId    String   @map("entity_id")
+  at          DateTime @default(now()) @db.Timestamptz(3)
+  ip          String?
+  meta        Json     @default("{}")
+
+  actor User? @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([entity, entityId])
+  @@index([at])
+  @@map("audit_log")
+}
