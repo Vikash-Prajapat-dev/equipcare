@@ -18,6 +18,8 @@ services:
     volumes:
       - uploads:/data/uploads
       - secrets:/data/secrets
+      # Read only: the dashboard shows when the last backup worked.
+      - ./backups:/backups:ro
     depends_on:
       db:
         condition: service_healthy
@@ -47,6 +49,31 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  # Nightly encrypted backup of the database and uploads into ./backups.
+  backup:
+    build: ./docker/backup
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: equipcare
+      PGDATABASE: equipcare
+      PGPASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:-}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      TZ: Asia/Kolkata
+    volumes:
+      - uploads:/data/uploads
+      - ./backups:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # Unhealthy when no backup has worked in the last 26 hours.
+      test: ["CMD-SHELL", "test -n \"$$(find /backups/last-success -mmin -1560 2>/dev/null)\""]
+      interval: 5m
+      start_period: 5m
+      retries: 1
 
 volumes:
   pgdata:

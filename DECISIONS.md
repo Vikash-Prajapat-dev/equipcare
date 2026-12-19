@@ -102,6 +102,41 @@ engineer is away.
   after login. They are stored as taken, including any location data a phone
   puts inside them.
 
+## Phase 5
+
+### Reports
+
+- Periods: this month, 30, 90 or 365 days. The dashboard shows this month.
+- A department's uptime is all its in-service time over all its tracked time.
+- Mean time to repair is from report to "resolved", for faults resolved in the
+  period.
+- Repeat failures count tickets opened in the last 90 days, including public
+  reports that turned out to be nothing.
+- "Due for replacement" means 10 years since purchase, or repair work orders
+  reaching half the purchase price. Equipment missing that data is not judged.
+- Department heads see all reports, including costs, for their department only.
+
+### Audit pack, exports and log
+
+- The "PDF" is the browser's Print > Save as PDF; no PDF library.
+- The audit pack names the reporter of a fault but leaves out their phone.
+- The asset CSV uses the import columns. It cannot be re-imported over existing
+  equipment, because import only adds.
+- Text starting with `=`, `+`, `-` or `@` gets a leading `'` in CSV files, so a
+  spreadsheet does not run it.
+- An admin can download one staff member's data (section 8). Exports are logged.
+
+### Backups
+
+- One encrypted file (GnuPG, AES-256) holds the database dump and uploads.
+- No unencrypted backups: without a passphrase of 12 characters, none are taken,
+  the service shows unhealthy and the admin's dashboard says so.
+- Old files are removed only after a new backup has been written and read back.
+- A restore loads into a new database and renames the old one, never drops it.
+- Section 5's nightly job is only the backup; overdue and expiry lists are live.
+- The `secrets` volume is not backed up. A lost `AUTH_SECRET` only signs people
+  out.
+
 ## Phase 4
 
 ### Schedules

@@ -1,7 +1,7 @@
 # EquipCare
 
 Free, open-source medical equipment asset and maintenance tracker for hospitals.
-MIT licence. The full plan is in [`Spec.md`](Spec.md). **Status: Phase 4 of 7.**
+MIT licence. The full plan is in [`Spec.md`](Spec.md). **Status: Phase 5 of 7.**
 
 ## Run it
 
@@ -41,6 +41,28 @@ fixed IP address first. Print from **Equipment > Print QR labels**.
 Anyone who can reach the server can report a fault by scanning a label. The
 limit is 5 reports an hour from one address for each device, and 100 an hour in
 total.
+
+## Backups
+
+Set `BACKUP_PASSPHRASE` in `.env` (12 characters or more) and run
+`docker compose up -d`. **No backups are taken without it.** Keep a copy of the
+passphrase away from this computer: nobody can read the backups without it.
+
+Each night at 2 am, or when the computer is next on, the database and uploads are
+written to the `backups` folder as one encrypted file, and kept 14 days. Copy
+that folder to another computer or a USB drive regularly: a backup on the same
+disk does not survive the disk. The admin's dashboard warns when backups stop.
+
+```sh
+docker compose run --rm backup now     # back up immediately
+docker compose run --rm backup list
+docker compose stop app
+docker compose run --rm backup restore equipcare-YYYYMMDD-HHMMSS.tar.gpg --yes
+docker compose up -d
+```
+
+A restore keeps the records it replaces, in a database named
+`before_restore_<time>`.
 
 ## Develop
 

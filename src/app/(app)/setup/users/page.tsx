@@ -89,6 +89,9 @@ export default async function UsersPage() {
                       .join(" · ")}
                   </span>
                 </summary>
+                <a href={`/api/export/users/${user.id}`} download className="block py-2 text-sm text-primary underline">
+                  {t("users.download")}
+                </a>
                 {!erased && (
                   <div className="mt-3 flex max-w-sm flex-col gap-5">
                     <ActionForm action={updateUser}>

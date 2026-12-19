@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { backupStatus } from "@/lib/backup-status";
+import { formatDateTime } from "@/lib/format";
+import { uptimeReport } from "@/lib/report-service";
 import { AssetStatus } from "@prisma/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { db } from "@/lib/db";
@@ -34,8 +37,19 @@ export default async function DashboardPage() {
     ["expiring", "/maintenance/expiry", alerts.filter((a) => a.band !== "EXPIRED").length],
   ] as const;
 
+  const month = await uptimeReport(user, "month");
+  const backup = user.role === "ADMIN" ? await backupStatus() : null;
+  const locale = await getLocale();
+
   return (
     <>
+      {backup?.stale && (
+        <p role="alert" className="rounded-md border border-destructive p-3 text-sm text-destructive">
+          {backup.last
+            ? t("dashboard.backupOld", { date: formatDateTime(backup.last, locale) })
+            : t("dashboard.backupNever")}
+        </p>
+      )}
       <div>
         <h1 className="text-2xl font-bold">{t("dashboard.hello", { name: user.name })}</h1>
         <p className="text-muted-foreground">
@@ -43,14 +57,24 @@ export default async function DashboardPage() {
           {user.role === "HOD" && department ? ` · ${department.name}` : ""}
         </p>
       </div>
-      <Link href="/tickets" className="block">
-        <Card className="hover:bg-muted">
-          <CardContent className="p-6">
-            <p className="text-sm text-muted-foreground">{t("dashboard.openTickets")}</p>
-            <p className="text-3xl font-bold">{openTickets}</p>
-          </CardContent>
-        </Card>
-      </Link>
+      <div className="grid grid-cols-2 gap-2">
+        <Link href="/tickets" className="block">
+          <Card className="h-full hover:bg-muted">
+            <CardContent className="p-4">
+              <p className="text-sm text-muted-foreground">{t("dashboard.openTickets")}</p>
+              <p className="text-3xl font-bold">{openTickets}</p>
+            </CardContent>
+          </Card>
+        </Link>
+        <Link href="/reports?period=month" className="block">
+          <Card className="h-full hover:bg-muted">
+            <CardContent className="p-4">
+              <p className="text-sm text-muted-foreground">{t("dashboard.uptimeMonth")}</p>
+              <p className="text-3xl font-bold">{month.percent === null ? "—" : `${month.percent}%`}</p>
+            </CardContent>
+          </Card>
+        </Link>
+      </div>
       <div className="grid grid-cols-3 gap-2">
         {due.map(([key, href, total]) => (
           <Link key={key} href={href} className="block">

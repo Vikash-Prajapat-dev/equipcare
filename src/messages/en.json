@@ -36,7 +36,9 @@
     "vendors": "Vendors",
     "users": "Users",
     "account": "My account",
-    "logout": "Log out"
+    "logout": "Log out",
+    "reports": "Reports",
+    "audit": "Audit log"
   },
   "login": {
     "submit": "Log in"
@@ -47,7 +49,10 @@
     "openTickets": "Unfixed faults",
     "overduePm": "Overdue maintenance",
     "overdueCal": "Overdue calibration",
-    "expiring": "Warranty or AMC ending"
+    "expiring": "Warranty or AMC ending",
+    "uptimeMonth": "Uptime this month",
+    "backupOld": "Backups have stopped. The last one was {date}.",
+    "backupNever": "No backup has been taken. Set BACKUP_PASSPHRASE on the server (see the README)."
   },
   "roles": {
     "ADMIN": "Admin",
@@ -134,7 +139,8 @@
     "overdue": "Overdue",
     "history": "Work done",
     "noWork": "No work recorded yet.",
-    "totalCost": "Total maintenance and repair cost"
+    "totalCost": "Total maintenance and repair cost",
+    "exportCsv": "Export CSV"
   },
   "labels": {
     "title": "QR labels",
@@ -278,7 +284,8 @@
     "deactivate": "Deactivate",
     "activate": "Activate",
     "erase": "Erase personal data",
-    "eraseConfirm": "Erase this person's name and phone for good. Their work history stays."
+    "eraseConfirm": "Erase this person's name and phone for good. Their work history stays.",
+    "download": "Download this person's data"
   },
   "errors": {
     "invalid": "Check the values and try again.",
@@ -359,5 +366,60 @@
       "archived_value": "is archived",
       "bad_csv": "This is not a readable CSV file. In Excel use Save As, CSV UTF-8."
     }
+  },
+  "reports": {
+    "period": "Period",
+    "periods": {
+      "month": "This month",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days",
+      "365d": "Last 12 months"
+    },
+    "show": "Show",
+    "csv": "Download CSV",
+    "none": "Nothing to show.",
+    "more": "{count} more in the CSV file.",
+    "uptime": "Uptime",
+    "uptimeShort": "Uptime",
+    "mttr": "Mean time to repair",
+    "hours": "{hours} h",
+    "fixed": "{count, plural, one {# fault fixed} other {# faults fixed}}",
+    "byDepartment": "By department",
+    "equipment": "Equipment",
+    "leastUptime": "Equipment with downtime",
+    "downTime": "Down",
+    "repeat": "Repeat failures",
+    "repeatNote": "3 or more faults in the last 90 days.",
+    "faults": "Faults",
+    "cost": "Maintenance and repair cost",
+    "inPeriod": "In this period",
+    "allTime": "All time",
+    "overdue": "Overdue maintenance and calibration",
+    "replacement": "Due for replacement",
+    "replacementNote": "10 years old, or repairs have cost half the purchase price.",
+    "why": "Why",
+    "reason": {
+      "age": "Age",
+      "repair_cost": "Repair cost"
+    }
+  },
+  "auditPack": {
+    "title": "Audit pack",
+    "note": "Printable history, one page per item. Choose a department.",
+    "print": "Print or save as PDF",
+    "printed": "Printed {date} by {name}",
+    "uptimeYear": "Uptime, last 12 months",
+    "outOfUse": "Time out of use",
+    "ongoing": "now",
+    "engineer": "Biomedical engineer: name, signature, date",
+    "inCharge": "In charge: name, signature, date",
+    "back": "Back"
+  },
+  "audit": {
+    "action": "Action",
+    "from": "From",
+    "to": "To",
+    "count": "{count, plural, one {# entry} other {# entries}}",
+    "noLogin": "No login"
   }
 }

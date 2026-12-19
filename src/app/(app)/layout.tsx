@@ -11,6 +11,8 @@ const links: { href: string; label: string; permission: Permission }[] = [
   { href: "/assets", label: "assets", permission: "assets:view" },
   { href: "/tickets", label: "tickets", permission: "tickets:view" },
   { href: "/maintenance", label: "maintenance", permission: "maintenance:view" },
+  { href: "/reports", label: "reports", permission: "reports:view" },
+  { href: "/audit", label: "audit", permission: "audit:view" },
   { href: "/import", label: "import", permission: "assets:import" },
   { href: "/setup/departments", label: "departments", permission: "setup:manage" },
   { href: "/setup/categories", label: "categories", permission: "setup:manage" },

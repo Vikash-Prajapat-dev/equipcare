@@ -87,6 +87,11 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
               <Link href={`/assets/${asset.id}/edit`}>{t("assets.edit")}</Link>
             </Button>
           )}
+          {can(user.role, "reports:view") && (
+            <Button asChild variant="outline">
+              <Link href={`/audit-pack?asset=${asset.id}`}>{t("auditPack.title")}</Link>
+            </Button>
+          )}
           {can(user.role, "labels:print") && (
             <Button asChild variant="outline">
               <Link href={`/labels?tag=${asset.tag}&format=small`}>{t("assets.label")}</Link>

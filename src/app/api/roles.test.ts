@@ -12,6 +12,8 @@ vi.mock("@/lib/db", () => ({
     ticket: { count: vi.fn(async () => 0), findMany: vi.fn(async () => []), findFirst: nothing },
     schedule: { count: vi.fn(async () => 0), findMany: vi.fn(async () => []) },
     workOrder: { findFirst: nothing },
+    user: { findUnique: nothing },
+    auditLog: { create: vi.fn(async () => ({})) },
   },
 }));
 vi.mock("@/lib/assets", async (original) => ({
@@ -25,6 +27,13 @@ vi.mock("@/lib/maintenance", async (original) => ({
   createSchedule: work,
   createCategorySchedules: work,
   logWork: work,
+}));
+vi.mock("@/lib/report-service", async (original) => ({
+  ...(await original<object>()),
+  uptimeReport: vi.fn(async () => ({ assets: [] })),
+  repeatReport: vi.fn(async () => []),
+  costReport: vi.fn(async () => []),
+  dueReport: vi.fn(async () => ({ overdue: [], replacement: [] })),
 }));
 vi.mock("@/lib/ticket-service",async (original) => ({ ...(await original<object>()), updateTicket: work }));
 
@@ -45,6 +54,10 @@ const context = <T>(params: T) => ({ params: Promise.resolve(params) });
 const schedules = await import("./schedules/route");
 const workOrders = await import("./work-orders/route");
 
+const reports = await import("./reports/[report]/route");
+const assetExport = await import("./export/assets.csv/route");
+const userExport = await import("./export/users/[id]/route");
+
 /** name, call, roles allowed */
 const routes: [string, () => Promise<Response>, string[]][] = [
   ["GET assets", () => assets.GET(request("GET")), ["ADMIN", "ENGINEER", "HOD"]],
@@ -56,7 +69,14 @@ const routes: [string, () => Promise<Response>, string[]][] = [
   ["GET schedules", () => schedules.GET(request("GET")), ["ADMIN", "ENGINEER"]],
   ["POST schedules", () => schedules.POST(request("POST", {})), ["ADMIN", "ENGINEER"]],
   ["POST work order", () => workOrders.POST(request("POST", {})), ["ADMIN", "ENGINEER"]],
-  ["GET upload",() => uploads.GET(request("GET"), context({ name: "x.jpg" })), ["ADMIN", "ENGINEER", "HOD"]],
+  ...["uptime", "repeat-failures", "due", "cost"].map((report): (typeof routes)[number] => [
+    `GET report ${report}`,
+    () => reports.GET(request("GET"), context({ report })),
+    ["ADMIN", "ENGINEER", "HOD"],
+  ]),
+  ["GET assets.csv", () => assetExport.GET(request("GET")), ["ADMIN"]],
+  ["GET user export", () => userExport.GET(request("GET"), context({ id: "u2" })), ["ADMIN"]],
+  ["GET upload",() =>uploads.GET(request("GET"), context({ name: "x.jpg" })), ["ADMIN", "ENGINEER", "HOD"]],
 ];
 
 beforeEach(() => {

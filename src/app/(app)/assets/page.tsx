@@ -56,6 +56,13 @@ export default async function AssetsPage({ searchParams }: { searchParams: Promi
               <Link href={`/labels?${query}`}>{t("assets.printLabels")}</Link>
             </Button>
           )}
+          {can(user.role, "export:data") && (
+            <Button asChild size="sm" variant="outline">
+              <a href="/api/export/assets.csv" download>
+                {t("assets.exportCsv")}
+              </a>
+            </Button>
+          )}
         </div>
       </div>
 

@@ -15,6 +15,9 @@ const permissions = {
   "tickets:work": ["ADMIN", "ENGINEER"],
   "maintenance:view": ["ADMIN", "ENGINEER", "HOD"],
   "maintenance:work": ["ADMIN", "ENGINEER"],
+  "reports:view": ["ADMIN", "ENGINEER", "HOD"],
+  "audit:view": ["ADMIN"],
+  "export:data": ["ADMIN"],
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof permissions;
