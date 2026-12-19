@@ -58,7 +58,40 @@ must therefore drop and rebuild the database (`prisma migrate reset`).
 
 `GET /api/health` needs no login because Docker calls it. It returns no data.
 
-## To settle later
+## Phase 2
 
-- Section 8 mentions deleting staff data on request, while history is permanent.
-  Plan: deactivate the user and blank their name and phone (Phase 2).
+### Logins
+
+- Sessions last 12 hours. Role and status are read from the database on every
+  request, so deactivation and role changes apply at once. A password change or
+  reset signs out every device.
+- Five wrong tries for a phone from one address block it for 15 minutes (30 from
+  all addresses). The counter is in memory and resets when the app restarts.
+- **Cookies and HTTPS:** section 8 asks for secure cookies, but a hospital LAN
+  usually serves plain `http://`, where a browser would drop them. Cookies are
+  always `httpOnly`, and `Secure` only when the site is served over HTTPS. On
+  plain HTTP, others on the same network could read passwords in transit.
+- A real installation creates its first admin with `npm run create-admin`, not
+  through a public sign-up page.
+- `AUTH_SECRET` is generated on first start when `.env` leaves it empty.
+
+### Setup records and users
+
+- Nothing is deleted. Departments, locations, vendors and categories are
+  archived; users are deactivated.
+- Deleting staff data on request (section 8) erases the user's name and phone
+  and closes the login. Audit entries hold ids only, so they need no erasing.
+- Downloading one person's data (section 8) comes with the Phase 5 exports.
+
+### CSV import
+
+- All or nothing: one bad row imports none. The file is checked first.
+- Import only adds. It refuses a tag, or a make + model + serial, that already
+  exists, because assets cannot be deleted afterwards.
+- Unknown departments, locations, categories and vendors are errors unless the
+  admin ticks "create".
+- Only name, category, department and location are required. Make, model and
+  serial may be empty, as real spreadsheets often lack them.
+- Dates are `DD-MM-YYYY` or `YYYY-MM-DD`. Costs are in rupees.
+- Limits: 2 MB and 5000 rows.
+- Maintenance schedules are not created on import; they arrive in Phase 4.

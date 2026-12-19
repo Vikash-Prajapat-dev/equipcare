@@ -1,7 +1,7 @@
 # EquipCare
 
 Free, open-source medical equipment asset and maintenance tracker for hospitals.
-MIT licence. The full plan is in [`Spec.md`](Spec.md). **Status: Phase 1 of 7.**
+MIT licence. The full plan is in [`Spec.md`](Spec.md). **Status: Phase 2 of 7.**
 
 ## Run it
 
@@ -10,8 +10,20 @@ Needs Docker Desktop (or Docker Engine with Compose).
 ```sh
 cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
 docker compose up -d --build
-docker compose exec app npx prisma db seed
 ```
+
+Then choose one:
+
+```sh
+# Try it with invented demo data (prints a password for the demo logins)
+docker compose exec app npx prisma db seed
+
+# Start empty, for a real hospital (prints the admin's password)
+docker compose exec app npm run create-admin -- --phone 9876543210 --name "Your Name" --hospital "Your Hospital"
+```
+
+Log in at <http://localhost:3007/login>. If an admin forgets the password, run
+the `create-admin` command with `--phone` and `--reset`.
 
 Open <http://localhost:3007>. The health check is at
 <http://localhost:3007/api/health>.

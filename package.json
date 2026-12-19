@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:migrate": "prisma migrate deploy",
-    "db:seed": "prisma db seed"
+    "db:seed": "prisma db seed",
+    "create-admin": "tsx scripts/create-admin.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -29,7 +30,9 @@
     "class-variance-authority": "^0.7",
     "clsx": "^2",
     "next": "15.5.31",
+    "next-auth": "^5.0.0-beta.32",
     "next-intl": "^4",
+    "papaparse": "^5.7.2",
     "prisma": "6.19.3",
     "react": "^19",
     "react-dom": "^19",
@@ -41,6 +44,7 @@
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^22",
+    "@types/papaparse": "^5.5.3",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

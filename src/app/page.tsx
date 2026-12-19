@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { LanguageToggle } from "@/components/language-toggle";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { isDatabaseUp } from "@/lib/health";
 
@@ -9,6 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const app = await getTranslations("app");
   const status = await getTranslations("status");
+  const login = await getTranslations("login");
   const databaseUp = await isDatabaseUp();
 
   return (
@@ -18,6 +21,9 @@ export default async function HomePage() {
         <LanguageToggle />
       </header>
       <p className="text-lg">{app("tagline")}</p>
+      <Button asChild>
+        <Link href="/login">{login("submit")}</Link>
+      </Button>
       <Card>
         <CardHeader>
           <CardTitle>{status("title")}</CardTitle>

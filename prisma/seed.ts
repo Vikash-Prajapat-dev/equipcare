@@ -320,7 +320,7 @@ async function main() {
     { maxWait: 10_000, timeout: 120_000 },
   );
 
-  console.log("Demo logins (login screen arrives in Phase 2):");
+  console.log("Demo logins (log in at /login):");
   console.log("  Admin 9000000001 | Engineer 9000000002 | ICU head 9000000003");
   console.log(
     process.env.SEED_PASSWORD

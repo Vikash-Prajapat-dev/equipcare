@@ -15,6 +15,7 @@ services:
       SEED_PASSWORD: ${SEED_PASSWORD:-}
     volumes:
       - uploads:/data/uploads
+      - secrets:/data/secrets
     depends_on:
       db:
         condition: service_healthy
@@ -48,3 +49,4 @@ services:
 volumes:
   pgdata:
   uploads:
+  secrets:

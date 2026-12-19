@@ -11,6 +11,140 @@
     "appRunning": "App is running",
     "databaseOk": "Database is connected",
     "databaseDown": "Database is not reachable",
-    "note": "Setup is in progress. Login, equipment and tickets arrive in the next phases."
+    "note": "Equipment screens and tickets arrive in the next phases."
+  },
+  "common": {
+    "phone": "Phone number",
+    "password": "Password",
+    "name": "Name",
+    "add": "Add",
+    "save": "Save",
+    "saved": "Saved",
+    "none": "None",
+    "archive": "Archive",
+    "restore": "Restore",
+    "archived": "Archived"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "import": "Import",
+    "departments": "Departments",
+    "categories": "Categories",
+    "vendors": "Vendors",
+    "users": "Users",
+    "account": "My account",
+    "logout": "Log out"
+  },
+  "login": {
+    "submit": "Log in"
+  },
+  "dashboard": {
+    "hello": "Hello, {name}",
+    "equipment": "Equipment"
+  },
+  "roles": {
+    "ADMIN": "Admin",
+    "ENGINEER": "Biomedical engineer",
+    "HOD": "Department head"
+  },
+  "assetStatus": {
+    "IN_SERVICE": "In service",
+    "UNDER_REPAIR": "Under repair",
+    "OUT_OF_SERVICE": "Out of service",
+    "DECOMMISSIONED": "Decommissioned"
+  },
+  "risk": {
+    "HIGH": "High risk",
+    "MEDIUM": "Medium risk",
+    "LOW": "Low risk"
+  },
+  "account": {
+    "title": "My account",
+    "note": "Changing your password logs you out on every device.",
+    "current": "Current password",
+    "new": "New password (at least 8 characters)"
+  },
+  "departments": {
+    "new": "New department",
+    "locations": "Locations",
+    "newLocation": "New location"
+  },
+  "vendors": {
+    "email": "Email",
+    "notes": "Notes"
+  },
+  "categories": {
+    "risk": "Risk class",
+    "pmDays": "Maintenance every (days)",
+    "calDays": "Calibration every (days)"
+  },
+  "users": {
+    "new": "Add a user",
+    "role": "Role",
+    "department": "Department (for department heads)",
+    "inactive": "Inactive",
+    "newPassword": "New password",
+    "resetPassword": "Reset password",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "erase": "Erase personal data",
+    "eraseConfirm": "Erase this person's name and phone for good. Their work history stays."
+  },
+  "errors": {
+    "invalid": "Check the values and try again.",
+    "duplicate": "That name or phone number is already in use.",
+    "bad_phone": "Enter a 10-digit mobile number.",
+    "password_rules": "Use at least 8 characters.",
+    "wrong_password": "The current password is wrong.",
+    "last_admin": "At least one active admin is needed.",
+    "self": "You cannot do this to your own login.",
+    "department_required": "Choose a department for a department head.",
+    "confirm_required": "Tick the box to confirm.",
+    "invalid_login": "Wrong phone number or password.",
+    "rate_limited": "Too many tries. Wait 15 minutes.",
+    "file_too_large": "The file must be 2 MB or smaller.",
+    "import_failed": "The file could not be read. Choose it again."
+  },
+  "import": {
+    "title": "Import equipment from CSV",
+    "intro": "Check the file first. Nothing is saved until every row is correct and you press Import.",
+    "columns": "Columns",
+    "required": "Required",
+    "template": "Download the template",
+    "file": "CSV file",
+    "createMissing": "Create departments, locations, categories and vendors that do not exist yet",
+    "check": "Check file",
+    "commit": "Import {count, plural, one {# item} other {# items}}",
+    "ready": "{count, plural, one {# item is} other {# items are}} ready to import.",
+    "done": "{count, plural, one {# item was} other {# items were}} imported.",
+    "problems": "{count, plural, one {# problem} other {# problems}}. Nothing was imported.",
+    "line": "Line {line}",
+    "willCreate": "These will also be created:",
+    "withoutSerial": "{count, plural, one {# row has no serial number or tag. Importing the same file again would add it twice.} other {# rows have no serial number or tag. Importing the same file again would add them twice.}}",
+    "kinds": {
+      "departments": "Departments",
+      "locations": "Locations",
+      "categories": "Categories",
+      "vendors": "Vendors"
+    },
+    "codes": {
+      "empty_file": "The file has no rows.",
+      "too_many_rows": "More than 5000 rows. Split the file.",
+      "missing_column": "column is missing",
+      "unknown_column": "column is not recognised",
+      "duplicate_column": "column appears twice",
+      "required": "is empty",
+      "too_long": "is longer than 120 characters",
+      "bad_date": "is not a date (use DD-MM-YYYY)",
+      "bad_cost": "is not an amount in rupees",
+      "bad_tag": "may use only letters, numbers, - and _",
+      "bad_risk": "must be HIGH, MEDIUM or LOW",
+      "bad_status": "is not a known status",
+      "duplicate_tag": "this tag is already used",
+      "duplicate_serial": "this device (make, model, serial) is already listed",
+      "unknown_value": "does not exist yet",
+      "archived_value": "is archived",
+      "bad_csv": "This is not a readable CSV file. In Excel use Save As, CSV UTF-8."
+    }
   }
 }
