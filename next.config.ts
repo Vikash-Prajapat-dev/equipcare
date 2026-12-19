@@ -12,6 +12,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Put <title> and the description in <head> for every visitor. Next 15
+  // otherwise streams them into <body>, where audits and some crawlers miss them.
+  htmlLimitedBots: /.*/,
+  // The stylesheet is small; inlining it saves a render-blocking request.
+  experimental: { inlineCss: true },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

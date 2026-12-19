@@ -25,12 +25,15 @@ export function WorkForm({
   ticketId,
   steps,
   today,
+  files,
 }: {
   assetId: string;
   scheduleId?: string;
   ticketId?: string;
   steps: string[];
   today: string;
+  /** False in the public demo, which stores no files. */
+  files: boolean;
 }) {
   const t = useTranslations();
   const router = useRouter();
@@ -151,9 +154,11 @@ export function WorkForm({
         </Button>
       )}
 
-      <Field label={t("work.report")}>
-        <Input type="file" name="report" accept="application/pdf,image/jpeg,image/png,image/webp" className="py-2" />
-      </Field>
+      {files && (
+        <Field label={t("work.report")}>
+          <Input type="file" name="report" accept="application/pdf,image/jpeg,image/png,image/webp" className="py-2" />
+        </Field>
+      )}
 
       <label className="flex items-start gap-3 text-sm">
         <input type="checkbox" name="confirmed" required className="mt-1 size-4" />

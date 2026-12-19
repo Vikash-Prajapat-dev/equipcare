@@ -8,6 +8,7 @@ import { requireUser } from "@/lib/session";
 
 const links: { href: string; label: string; permission: Permission }[] = [
   { href: "/dashboard", label: "dashboard", permission: "dashboard:view" },
+  { href: "/scan", label: "scan", permission: "dashboard:view" },
   { href: "/assets", label: "assets", permission: "assets:view" },
   { href: "/tickets", label: "tickets", permission: "tickets:view" },
   { href: "/maintenance", label: "maintenance", permission: "maintenance:view" },

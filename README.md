@@ -1,7 +1,7 @@
 # EquipCare
 
 Free, open-source medical equipment asset and maintenance tracker for hospitals.
-MIT licence. The full plan is in [`Spec.md`](Spec.md). **Status: Phase 5 of 7.**
+MIT licence. The full plan is in [`Spec.md`](Spec.md). **Status: Phase 6 of 7.**
 
 ## Run it
 
@@ -41,6 +41,23 @@ fixed IP address first. Print from **Equipment > Print QR labels**.
 Anyone who can reach the server can report a fault by scanning a label. The
 limit is 5 reports an hour from one address for each device, and 100 an hour in
 total.
+
+## Phones
+
+Staff can scan a label with the phone's own camera, or open **Scan** in the app
+and take a photo of the label or type its number.
+
+Browsers give a live camera view, and let the app be installed to the home
+screen, only over HTTPS (or on `localhost`). On a plain `http://` hospital
+address the photo and typing options still work.
+
+## Public demo
+
+With `DEMO_MODE=true` the app shows a "sample data" banner and the demo logins,
+and switches off file uploads and changes to users and passwords. Seed it with a
+`SEED_PASSWORD` you are happy to publish. `npm run demo:reset` wipes and reseeds
+it; it refuses any database holding real data. The GitHub workflow
+`demo-reset.yml` runs this every night once its two secrets are set.
 
 ## Backups
 

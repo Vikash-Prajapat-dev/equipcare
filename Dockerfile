@@ -23,6 +23,7 @@ COPY --from=deps /app/node_modules ./node_modules
 RUN mkdir -p /data/uploads /data/secrets && chown node:node /data/uploads /data/secrets
 COPY --from=build --chown=node:node /app/.next ./.next
 COPY --from=build /app/package.json /app/next.config.ts /app/tsconfig.json ./
+COPY --from=build /app/public ./public
 COPY --from=build /app/prisma ./prisma
 COPY --from=build /app/src ./src
 COPY --from=build /app/scripts ./scripts

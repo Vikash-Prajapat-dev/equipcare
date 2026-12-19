@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { assetScope } from "@/lib/assets";
 import { db } from "@/lib/db";
+import { isDemo } from "@/lib/demo";
 import { formatDate, formatDateTime, formatRupees } from "@/lib/format";
 import { can } from "@/lib/permissions";
 import { isOverdue, toCalendarDate, addDays } from "@/lib/schedule";
@@ -123,7 +124,7 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
             </div>
           ))}
         </dl>
-        {can(user.role, "assets:edit") && (
+        {can(user.role, "assets:edit") && !isDemo() && (
           <div className="mt-4">
             <PhotoUpload assetId={asset.id} />
           </div>

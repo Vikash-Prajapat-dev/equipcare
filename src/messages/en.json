@@ -6,13 +6,6 @@
   "language": {
     "label": "Language"
   },
-  "status": {
-    "title": "System status",
-    "appRunning": "App is running",
-    "databaseOk": "Database is connected",
-    "databaseDown": "Database is not reachable",
-    "note": "Maintenance schedules and reports arrive in the next phases."
-  },
   "common": {
     "phone": "Phone number",
     "password": "Password",
@@ -38,7 +31,8 @@
     "account": "My account",
     "logout": "Log out",
     "reports": "Reports",
-    "audit": "Audit log"
+    "audit": "Audit log",
+    "scan": "Scan"
   },
   "login": {
     "submit": "Log in"
@@ -323,7 +317,8 @@
     "notes_required": "Write what was done or found.",
     "checklist_changed": "The checklist has changed. Reload the page.",
     "decommissioned": "This equipment is decommissioned.",
-    "bad_report": "Choose a PDF, JPEG, PNG or WebP file."
+    "bad_report": "Choose a PDF, JPEG, PNG or WebP file.",
+    "demo_locked": "This is switched off in the public demo."
   },
   "import": {
     "title": "Import equipment from CSV",
@@ -421,5 +416,122 @@
     "to": "To",
     "count": "{count, plural, one {# entry} other {# entries}}",
     "noLogin": "No login"
+  },
+  "demo": {
+    "banner": "Demo with sample data. It is reset every night.",
+    "logins": "Demo logins",
+    "noRealData": "This is a public demo. Do not type a real name or phone number."
+  },
+  "scan": {
+    "title": "Scan a label",
+    "intro": "Point the camera at the QR label on the equipment.",
+    "start": "Start camera",
+    "stop": "Stop camera",
+    "photo": "Take a photo of the label",
+    "tag": "Or type the number on the label",
+    "open": "Open",
+    "notLabel": "That is not an equipment label.",
+    "noCode": "No QR code found. Move closer and try again.",
+    "noCamera": "The camera could not be used. Take a photo or type the number."
+  },
+  "landing": {
+    "hero": "Every device working. Every service on time.",
+    "sub": "Free equipment maintenance tracker for hospitals. QR labels, fault tickets, PM and calibration due dates.",
+    "tryDemo": "Try the live demo",
+    "install": "Install free",
+    "picture": "A monitor with a QR label, and a list of overdue maintenance",
+    "overdueTitle": "Overdue",
+    "daysLate": "{days} days late",
+    "problemTitle": "The problem",
+    "problem": "India's Health Ministry mapped medical equipment in 29 states and reported that 13 to 34 percent of it was dysfunctional.",
+    "problemCaveat": "The mapping dates from 2016 and covers government facilities, so today's figures may differ.",
+    "source": "Source: IANS via Medical Dialogues, 21 December 2016",
+    "howTitle": "How it works",
+    "steps": {
+      "label": {
+        "title": "Label devices",
+        "text": "Print a QR label for each one and stick it on."
+      },
+      "report": {
+        "title": "Scan to report",
+        "text": "Anyone can report a fault from their phone, without logging in."
+      },
+      "fix": {
+        "title": "Fix and log",
+        "text": "The engineer works the ticket and records what was done."
+      },
+      "due": {
+        "title": "See due dates",
+        "text": "Maintenance and calibration due and overdue, at a glance."
+      }
+    },
+    "featuresTitle": "What you get",
+    "features": {
+      "qr": {
+        "title": "QR labels",
+        "text": "A4 sheets or 50 x 25 mm labels."
+      },
+      "tickets": {
+        "title": "Fault tickets",
+        "text": "From report to closed, with times."
+      },
+      "schedules": {
+        "title": "PM and calibration",
+        "text": "Schedules, checklists and sign-off."
+      },
+      "warranty": {
+        "title": "Warranty and AMC",
+        "text": "Alerts 90, 60 and 30 days before."
+      },
+      "reports": {
+        "title": "Uptime reports",
+        "text": "Downtime, repeat failures and cost."
+      },
+      "audit": {
+        "title": "Audit pack",
+        "text": "A printable history for every item."
+      },
+      "languages": {
+        "title": "Hindi and English",
+        "text": "Switch on any screen."
+      },
+      "offline": {
+        "title": "Works on your LAN",
+        "text": "No internet needed inside the hospital."
+      }
+    },
+    "forTitle": "Who it is for",
+    "audiences": {
+      "hospitals": "Hospitals",
+      "nursing": "Nursing homes",
+      "diagnostics": "Diagnostic centres",
+      "engineers": "Biomedical engineers"
+    },
+    "privacyTitle": "Privacy",
+    "privacy": "No patient data. Runs on your own computer.",
+    "installTitle": "Install in three commands",
+    "installNeed": "You need a computer with 2 GB of RAM, Git and Docker.",
+    "guide": "Read the admin guide",
+    "faqTitle": "Questions",
+    "faq": {
+      "free": {
+        "q": "Is it free?",
+        "a": "Yes. It is open source under the MIT licence, with no paid services."
+      },
+      "excel": {
+        "q": "Can I import my Excel list?",
+        "a": "Yes. Save it as CSV using the template, and the app checks every row before adding anything."
+      },
+      "nabh": {
+        "q": "Does it help with NABH audits?",
+        "a": "It prints a full history for each item. It does not certify your hospital or guarantee that you pass."
+      },
+      "nurses": {
+        "q": "Can nurses report a fault without a login?",
+        "a": "Yes. They scan the label and send the report."
+      }
+    },
+    "licence": "MIT licence",
+    "contact": "Contact: to be added"
   }
 }

@@ -6,6 +6,7 @@ import { Prisma, Role } from "@prisma/client";
 import type { ActionState } from "@/components/action-form";
 import { boolSchema, FormError, idSchema, nameSchema, runAction } from "@/lib/action";
 import { audit } from "@/lib/audit";
+import { refuseInDemo } from "@/lib/demo";
 import { db } from "@/lib/db";
 import { hashPassword, passwordSchema } from "@/lib/passwords";
 import { normalizePhone } from "@/lib/phone";
@@ -35,6 +36,7 @@ async function keepOneAdmin(tx: Prisma.TransactionClient, userId: string) {
 
 export async function createUser(_state: ActionState, formData: FormData): Promise<ActionState> {
   return runAction("users:manage", async (admin, ip) => {
+    refuseInDemo();
     const data = details(formData);
     const created = await db.user.create({ data: { ...data, passwordHash: await newPassword(formData) } });
     await audit(db, { actorUserId: admin.id, action: "user.create", entity: "user", entityId: created.id, ip });
@@ -43,6 +45,7 @@ export async function createUser(_state: ActionState, formData: FormData): Promi
 
 export async function updateUser(_state: ActionState, formData: FormData): Promise<ActionState> {
   return runAction("users:manage", async (admin, ip) => {
+    refuseInDemo();
     const id = idSchema.parse(formData.get("id"));
     const data = details(formData);
     await db.$transaction(async (tx) => {
@@ -62,6 +65,7 @@ export async function updateUser(_state: ActionState, formData: FormData): Promi
 
 export async function setUserActive(_state: ActionState, formData: FormData): Promise<ActionState> {
   return runAction("users:manage", async (admin, ip) => {
+    refuseInDemo();
     const id = idSchema.parse(formData.get("id"));
     const active = boolSchema.parse(formData.get("active"));
     if (id === admin.id) throw new FormError("self");
@@ -81,6 +85,7 @@ export async function setUserActive(_state: ActionState, formData: FormData): Pr
 
 export async function resetPassword(_state: ActionState, formData: FormData): Promise<ActionState> {
   return runAction("users:manage", async (admin, ip) => {
+    refuseInDemo();
     const id = idSchema.parse(formData.get("id"));
     // Your own password is changed on the account page, which asks for the old one.
     if (id === admin.id) throw new FormError("self");
@@ -98,6 +103,7 @@ export async function resetPassword(_state: ActionState, formData: FormData): Pr
  */
 export async function erasePersonalData(_state: ActionState, formData: FormData): Promise<ActionState> {
   return runAction("users:manage", async (admin, ip) => {
+    refuseInDemo();
     const id = idSchema.parse(formData.get("id"));
     if (id === admin.id) throw new FormError("self");
     if (formData.get("confirm") !== "on") throw new FormError("confirm_required");

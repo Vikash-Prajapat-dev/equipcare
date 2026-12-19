@@ -21,6 +21,9 @@ export async function LanguageToggle() {
           size="sm"
           variant={locale === current ? "default" : "outline"}
           aria-pressed={locale === current}
+          // On English pages this one Hindi word uses the device's own font, so
+          // the Devanagari web font is not downloaded just for the button.
+          className={locale === "hi" && current !== "hi" ? "[font-family:system-ui,sans-serif]" : undefined}
         >
           {names[locale]}
         </Button>

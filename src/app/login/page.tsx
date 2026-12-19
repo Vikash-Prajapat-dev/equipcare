@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ActionForm } from "@/components/action-form";
@@ -5,6 +6,7 @@ import { LanguageToggle } from "@/components/language-toggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Field, Input } from "@/components/ui/field";
+import { demoLogins, isDemo } from "@/lib/demo";
 import { getCurrentUser } from "@/lib/session";
 import { logIn } from "./actions";
 
@@ -31,6 +33,24 @@ export default async function LoginPage() {
           </ActionForm>
         </CardContent>
       </Card>
+      <Link href="/scan" className="py-2 text-center text-sm underline">
+        {t("scan.title")}
+      </Link>
+      {isDemo() && process.env.SEED_PASSWORD && (
+        <div className="rounded-lg border border-border p-3 text-sm">
+          <p className="font-medium">{t("demo.logins")}</p>
+          <ul className="mt-1">
+            {demoLogins.map(({ phone, role }) => (
+              <li key={phone}>
+                {t(`roles.${role}`)}: <code>{phone}</code>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1">
+            {t("common.password")}: <code>{process.env.SEED_PASSWORD}</code>
+          </p>
+        </div>
+      )}
     </main>
   );
 }

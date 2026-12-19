@@ -7,6 +7,7 @@ import { Field, Input } from "@/components/ui/field";
 import { FormError, runAction } from "@/lib/action";
 import { audit } from "@/lib/audit";
 import { db } from "@/lib/db";
+import { refuseInDemo } from "@/lib/demo";
 import { hashPassword, passwordSchema, verifyPassword } from "@/lib/passwords";
 import { createRateLimiter } from "@/lib/rate-limit";
 import { requireUser } from "@/lib/session";
@@ -17,6 +18,7 @@ const attempts = createRateLimiter(5, 15 * 60 * 1000);
 async function changePassword(_state: ActionState, formData: FormData): Promise<ActionState> {
   "use server";
   const result = await runAction("account:manage", async (user, ip) => {
+    refuseInDemo();
     if (attempts.isBlocked(user.id)) throw new FormError("rate_limited");
     const next = passwordSchema.safeParse(formData.get("password"));
     if (!next.success) throw new FormError("password_rules");

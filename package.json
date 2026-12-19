@@ -16,6 +16,7 @@
     "test": "vitest run",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
+    "demo:reset": "tsx scripts/demo-reset.ts",
     "create-admin": "tsx scripts/create-admin.ts"
   },
   "prisma": {
@@ -29,6 +30,7 @@
     "bcryptjs": "^3",
     "class-variance-authority": "^0.7",
     "clsx": "^2",
+    "jsqr": "^1.4.0",
     "next": "15.5.31",
     "next-auth": "^5.0.0-beta.32",
     "next-intl": "^4",

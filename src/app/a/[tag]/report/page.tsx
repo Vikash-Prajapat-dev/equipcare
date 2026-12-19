@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ReportForm } from "./report-form";
 import { LanguageToggle } from "@/components/language-toggle";
+import { isDemo } from "@/lib/demo";
 import { db } from "@/lib/db";
 
 export default async function ReportPage({ params }: { params: Promise<{ tag: string }> }) {
@@ -37,7 +38,7 @@ export default async function ReportPage({ params }: { params: Promise<{ tag: st
           {asset.tag} · {asset.department.name} · {asset.location.name}
         </p>
       </div>
-      <ReportForm tag={asset.tag} />
+      <ReportForm tag={asset.tag} demo={isDemo()} />
     </main>
   );
 }

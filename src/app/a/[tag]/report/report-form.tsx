@@ -14,7 +14,7 @@ const errorKeys: Record<string, string> = {
   PHOTO_TOO_LARGE: "photo_too_large",
 };
 
-export function ReportForm({ tag }: { tag: string }) {
+export function ReportForm({ tag, demo }: { tag: string; demo: boolean }) {
   const t = useTranslations();
   const [problem, setProblem] = useState("");
   const [ticket, setTicket] = useState<number | null>(null);
@@ -83,9 +83,13 @@ export function ReportForm({ tag }: { tag: string }) {
           ))}
         </div>
       </fieldset>
-      <Field label={t("report.photo")}>
-        <Input type="file" name="photo" accept="image/jpeg,image/png,image/webp" className="py-2" />
-      </Field>
+      {demo ? (
+        <p className="text-sm font-medium text-destructive">{t("demo.noRealData")}</p>
+      ) : (
+        <Field label={t("report.photo")}>
+          <Input type="file" name="photo" accept="image/jpeg,image/png,image/webp" className="py-2" />
+        </Field>
+      )}
       <Field label={t("report.name")}>
         <Input name="reporterName" maxLength={80} autoComplete="name" />
       </Field>

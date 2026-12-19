@@ -12,6 +12,9 @@ services:
       APP_URL: ${APP_URL:-http://localhost:3007}
       UPLOAD_DIR: ${UPLOAD_DIR:-/data/uploads}
       DEMO_MODE: ${DEMO_MODE:-false}
+      # Links on the front page.
+      DEMO_URL: ${DEMO_URL:-}
+      REPO_URL: ${REPO_URL:-}
       SEED_PASSWORD: ${SEED_PASSWORD:-}
       FAULT_REPORTS_PER_HOUR: ${FAULT_REPORTS_PER_HOUR:-5}
       FAULT_REPORTS_PER_HOUR_TOTAL: ${FAULT_REPORTS_PER_HOUR_TOTAL:-100}

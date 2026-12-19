@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { backupStatus } from "@/lib/backup-status";
+import { isDemo } from "@/lib/demo";
 import { formatDateTime } from "@/lib/format";
 import { uptimeReport } from "@/lib/report-service";
 import { AssetStatus } from "@prisma/client";
@@ -38,7 +39,7 @@ export default async function DashboardPage() {
   ] as const;
 
   const month = await uptimeReport(user, "month");
-  const backup = user.role === "ADMIN" ? await backupStatus() : null;
+  const backup = user.role === "ADMIN" && !isDemo() ? await backupStatus() : null;
   const locale = await getLocale();
 
   return (

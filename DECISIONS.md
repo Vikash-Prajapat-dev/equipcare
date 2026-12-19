@@ -102,6 +102,32 @@ engineer is away.
   after login. They are stored as taken, including any location data a phone
   puts inside them.
 
+## Phase 6
+
+### Front page
+
+- `/` is the landing page for everyone, including a hospital's own server. The
+  temporary health card is gone; `/api/health` remains.
+- "Try the live demo" appears only in demo mode or when `DEMO_URL` is set.
+- The GitHub address comes from `REPO_URL` and is a placeholder until set. The
+  contact is a placeholder, with no email address.
+- The admin guide link points at `ADMIN_GUIDE.md`, written in Phase 7.
+
+### Demo mode
+
+- Anyone can use the demo logins, so it refuses file uploads and any change to
+  users or passwords. Other changes last until the nightly reset.
+- The reset drops and rebuilds the database, from GitHub Actions. It refuses
+  unless `DEMO_MODE=true` and the data is marked as demo data by the seed.
+
+### Phones
+
+- Scanning works three ways: live camera (HTTPS or localhost only), a photo of
+  the label, or typing the number. Only the tag is taken from a QR code, so a
+  foreign code cannot send the phone elsewhere.
+- The installed app caches only a "no connection" page: no records are kept on a
+  shared phone, and nothing can be recorded offline.
+
 ## Phase 5
 
 ### Reports
@@ -201,3 +227,11 @@ engineer is away.
 - Dates are `DD-MM-YYYY` or `YYYY-MM-DD`. Costs are in rupees.
 - Limits: 2 MB and 5000 rows.
 - Maintenance schedules are not created on import; they arrive in Phase 4.
+- Front-page speed (measured 19 December 2026 with Lighthouse 12 against the
+  Docker build on the development PC, whose processor was at 100%):
+  accessibility, best practices and SEO 100; performance 89 and 98 with the
+  desktop profile; 96 (three runs) with the mobile profile and the processor
+  slowdown set to 2 for a slow host; 61 to 82 with the default mobile slowdown
+  of 4. Measure again on the deployed demo.
+- Page titles and descriptions go in `<head>` for every visitor, and the
+  stylesheet is inlined (`next.config.ts`).

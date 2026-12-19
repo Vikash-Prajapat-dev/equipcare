@@ -2,6 +2,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { WorkForm } from "./work-form";
+import { isDemo } from "@/lib/demo";
 import { db } from "@/lib/db";
 import { dateInput } from "@/lib/format";
 import { checklistItems } from "@/lib/maintenance";
@@ -45,6 +46,7 @@ export default async function WorkPage({
         ticketId={ticket?.id}
         steps={schedule ? checklistItems(schedule.checklist) : []}
         today={dateInput(toCalendarDate(new Date()))}
+        files={!isDemo()}
       />
     </>
   );

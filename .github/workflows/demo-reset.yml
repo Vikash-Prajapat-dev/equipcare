@@ -1,0 +1,32 @@
+# Resets the public demo every night. It does nothing until the repository has the
+# secret DEMO_DATABASE_URL (a direct, not pooled, connection) and
+# DEMO_SEED_PASSWORD.
+name: Reset demo data
+
+on:
+  schedule:
+    - cron: "30 20 * * *" # 02:00 in India
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    env:
+      DEMO_MODE: "true"
+      DATABASE_URL: ${{ secrets.DEMO_DATABASE_URL }}
+      SEED_PASSWORD: ${{ secrets.DEMO_SEED_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.DATABASE_URL != ''
+      - uses: actions/setup-node@v4
+        if: env.DATABASE_URL != ''
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: env.DATABASE_URL != ''
+      - run: npm run demo:reset
+        if: env.DATABASE_URL != ''

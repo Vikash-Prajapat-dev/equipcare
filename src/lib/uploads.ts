@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { refuseInDemo } from "@/lib/demo";
 import { FormError } from "@/lib/errors";
 
 export const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
@@ -39,6 +40,8 @@ export function saveReport(file: File): Promise<string> {
 }
 
 async function save(file: File, detect: (bytes: Uint8Array) => Extension | null, refusal: string): Promise<string> {
+  // A public demo must not host strangers' files, and Vercel has no disk for them.
+  refuseInDemo();
   if (file.size > MAX_PHOTO_BYTES) throw new FormError("photo_too_large");
   const bytes = new Uint8Array(await file.arrayBuffer());
   const extension = detect(bytes);
