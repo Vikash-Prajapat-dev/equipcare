@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { endSchedule } from "@/app/(app)/maintenance/actions";
+import { ActionForm } from "@/components/action-form";
 import { PhotoUpload } from "@/components/photo-upload";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -48,6 +50,7 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
   const now = new Date();
   const month = uptime(asset.statusPeriods, { from: addDays(now, -UPTIME_DAYS), to: now }, asset.createdAt);
   const today = toCalendarDate(now);
+  const mayMaintain = can(user.role, "maintenance:work") && asset.status !== "DECOMMISSIONED";
   const totalCost = asset.workOrders.reduce((sum, order) => sum + order.costPaise, 0n);
   const date = (value: Date | null) => (value ? formatDate(value, locale) : "—");
 
@@ -152,9 +155,35 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
                 {t("assets.nextDue", { date: date(schedule.nextDue) })}
                 {isOverdue(schedule.nextDue, today) && ` · ${t("assets.overdue")}`}
               </span>
+              {mayMaintain && (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <Button asChild size="sm">
+                    <Link href={`/assets/${asset.id}/work?schedule=${schedule.id}`}>{t("work.record")}</Link>
+                  </Button>
+                  <Button asChild size="sm" variant="outline">
+                    <Link href={`/assets/${asset.id}/schedule?id=${schedule.id}`}>{t("maintenance.edit")}</Link>
+                  </Button>
+                  <ActionForm action={endSchedule}>
+                    <input type="hidden" name="id" value={schedule.id} />
+                    <Button type="submit" size="sm" variant="outline">
+                      {t("maintenance.stop")}
+                    </Button>
+                  </ActionForm>
+                </div>
+              )}
             </li>
           ))}
         </ul>
+        {mayMaintain && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button asChild size="sm" variant="outline">
+              <Link href={`/assets/${asset.id}/schedule`}>{t("maintenance.addSchedule")}</Link>
+            </Button>
+            <Button asChild size="sm" variant="outline">
+              <Link href={`/assets/${asset.id}/work`}>{t("work.logRepair")}</Link>
+            </Button>
+          </div>
+        )}
       </Section>
 
       <Section title={t("assets.history")}>
@@ -175,6 +204,16 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
                     {order.doneBy.name} · {formatRupees(order.costPaise, locale)}
                   </span>
                   {order.notes && <span className="block break-words">{order.notes}</span>}
+                  {(order.checklistResult as { item: string; ok: boolean }[]).map((step, index) => (
+                    <span key={index} className={step.ok ? "block" : "block text-destructive"}>
+                      {step.ok ? "✓" : "✗"} {step.item}
+                    </span>
+                  ))}
+                  {order.reportUrl && (
+                    <a href={order.reportUrl} className="block py-1 text-primary underline">
+                      {t("work.viewReport")}
+                    </a>
+                  )}
                   {order.parts.map((part) => (
                     <span key={part.id} className="block text-muted-foreground">
                       {part.name} × {part.qty} · {formatRupees(part.costPaise, locale)}

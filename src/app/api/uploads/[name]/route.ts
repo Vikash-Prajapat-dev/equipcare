@@ -12,11 +12,17 @@ export async function GET(request: Request, { params }: { params: Promise<{ name
     const photoUrl = `/api/uploads/${name}`;
     const allowed =
       (await db.asset.findFirst({ where: { photoUrl, ...assetScope(user) }, select: { id: true } })) ??
-      (await db.ticket.findFirst({ where: { photoUrl, ...ticketScope(user) }, select: { id: true } }));
+      (await db.ticket.findFirst({ where: { photoUrl, ...ticketScope(user) }, select: { id: true } })) ??
+      (await db.workOrder.findFirst({ where: { reportUrl: photoUrl, asset: assetScope(user) }, select: { id: true } }));
     const photo = allowed ? await readPhoto(name) : null;
     if (!photo) return apiError(404, "NOT_FOUND", "No such photo");
     return new Response(new Uint8Array(photo.bytes), {
-      headers: { "Content-Type": photo.type, "Cache-Control": "private, max-age=86400" },
+      headers: {
+        "Content-Type": photo.type,
+        "Cache-Control": "private, max-age=86400",
+        // A PDF is downloaded rather than run inside this site.
+        ...(photo.type === "application/pdf" ? { "Content-Disposition": `attachment; filename="${name}"` } : {}),
+      },
     });
   });
 }

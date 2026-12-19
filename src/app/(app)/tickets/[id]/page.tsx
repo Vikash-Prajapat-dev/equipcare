@@ -72,6 +72,12 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
         </CardContent>
       </Card>
 
+      {can(user.role, "maintenance:work") && ticket.asset.status !== "DECOMMISSIONED" && (
+        <Link href={`/assets/${ticket.assetId}/work?ticket=${ticket.id}`} className="py-1 text-primary underline">
+          {t("work.logRepair")}
+        </Link>
+      )}
+
       {mayWork && ticket.status !== "CLOSED" && (
         <Card>
           <CardHeader className="p-4">

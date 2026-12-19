@@ -15,6 +15,8 @@ const statuses: Record<string, ErrorStatus> = {
   open_tickets: 409,
   duplicate_device: 409,
   decommissioned: 409,
+  schedule_exists: 409,
+  checklist_changed: 409,
   rate_limited: 429,
 };
 

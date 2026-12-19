@@ -29,6 +29,7 @@
     "dashboard": "Dashboard",
     "assets": "Equipment",
     "tickets": "Tickets",
+    "maintenance": "Maintenance",
     "import": "Import",
     "departments": "Departments",
     "categories": "Categories",
@@ -43,7 +44,10 @@
   "dashboard": {
     "hello": "Hello, {name}",
     "equipment": "Equipment",
-    "openTickets": "Unfixed faults"
+    "openTickets": "Unfixed faults",
+    "overduePm": "Overdue maintenance",
+    "overdueCal": "Overdue calibration",
+    "expiring": "Warranty or AMC ending"
   },
   "roles": {
     "ADMIN": "Admin",
@@ -193,6 +197,57 @@
     "resolutionNote": "What was done",
     "history": "History"
   },
+  "maintenance": {
+    "overdue": "Overdue",
+    "dueSoon": "Due in the next {days} days",
+    "nothing": "Nothing here.",
+    "more": "{count} more not shown.",
+    "kind": "Type",
+    "every": "Every",
+    "unit": "Unit",
+    "units": {
+      "DAYS": "Days",
+      "MONTHS": "Months"
+    },
+    "checklist": "Checklist (one step per line)",
+    "lastDone": "Last done (optional)",
+    "firstDue": "First due date (optional)",
+    "nextDueDate": "Next due date",
+    "addSchedule": "Add schedule",
+    "edit": "Edit",
+    "stop": "Stop",
+    "forCategory": "Schedule a category",
+    "forCategoryNote": "Adds the schedule to every item in the category that does not have one of this type yet.",
+    "defaultPm": "maintenance every {days} days",
+    "defaultCal": "calibration every {days} days",
+    "created": "{count, plural, one {# schedule added.} other {# schedules added.}}"
+  },
+  "work": {
+    "record": "Record work",
+    "logRepair": "Record a repair",
+    "log": "Record: {kind}",
+    "date": "Date done",
+    "ok": "OK",
+    "notOk": "Not OK",
+    "notes": "Notes (optional)",
+    "notesRequired": "What was done or found",
+    "serviceCost": "Service or labour cost (₹)",
+    "part": "Part {number}",
+    "qty": "Quantity",
+    "partCost": "Cost of all of them (₹)",
+    "addPart": "Add a spare part",
+    "removePart": "Remove part",
+    "report": "Service report (optional, PDF or photo)",
+    "viewReport": "Service report",
+    "signOff": "I confirm this work was done and the record is correct."
+  },
+  "expiry": {
+    "title": "Warranty and AMC",
+    "expired": "Ended in the last 90 days",
+    "within": "Ending within {days} days",
+    "warranty": "Warranty ends",
+    "amc": "AMC ends"
+  },
   "account": {
     "title": "My account",
     "note": "Changing your password logs you out on every device.",
@@ -253,7 +308,15 @@
     "bad_photo": "Choose a JPEG, PNG or WebP photo.",
     "photo_too_large": "The photo must be 8 MB or smaller.",
     "report_limit": "Too many reports from here. Try again in an hour, or call the biomedical team.",
-    "network": "Could not reach the server. Check the Wi-Fi and try again."
+    "network": "Could not reach the server. Check the Wi-Fi and try again.",
+    "schedule_exists": "This equipment already has a schedule of that type.",
+    "schedule_required": "Add a schedule first.",
+    "future_date": "The date cannot be in the future.",
+    "date_required": "Choose the date.",
+    "notes_required": "Write what was done or found.",
+    "checklist_changed": "The checklist has changed. Reload the page.",
+    "decommissioned": "This equipment is decommissioned.",
+    "bad_report": "Choose a PDF, JPEG, PNG or WebP file."
   },
   "import": {
     "title": "Import equipment from CSV",

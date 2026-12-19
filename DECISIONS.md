@@ -102,6 +102,33 @@ engineer is away.
   after login. They are stored as taken, including any location data a phone
   puts inside them.
 
+## Phase 4
+
+### Schedules
+
+- "Per asset or category": a schedule belongs to one asset. "Schedule a
+  category" adds it to every item in the category that lacks one of that type.
+  Equipment added or imported later does not get one automatically.
+- One active schedule per asset per type. A schedule is stopped, never deleted.
+- Overdue and expiry lists are worked out when a page is opened, so they are
+  never stale. Section 5's nightly job is not needed for them.
+
+### Work orders
+
+- A work order can never be edited or deleted. Sign-off is the logged-in user
+  plus a confirm box.
+- Maintenance and calibration are recorded against a schedule. A repair stands
+  alone or is linked to a ticket, and does not change the ticket's status.
+- Work entered late that is older than the last recorded work does not move the
+  next due date.
+- A part's cost is for the whole line. The work order cost is service plus parts.
+- Admins can record work too, as with tickets.
+
+### Warranty and AMC
+
+- Alerts appear in the app only; no email or SMS.
+- A later AMC silences the warranty alert. Ended cover stays listed for 90 days.
+
 ## Phase 2
 
 ### Logins

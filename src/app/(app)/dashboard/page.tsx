@@ -3,6 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { AssetStatus } from "@prisma/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { db } from "@/lib/db";
+import { findCoverageAlerts, findSchedules } from "@/lib/maintenance";
+import { toCalendarDate } from "@/lib/schedule";
 import { requireUser } from "@/lib/session";
 import { ticketScope } from "@/lib/ticket-service";
 import { isUnresolved, TICKET_STATUSES } from "@/lib/tickets";
@@ -22,6 +24,16 @@ export default async function DashboardPage() {
     ? await db.department.findUnique({ where: { id: user.departmentId }, select: { name: true } })
     : null;
 
+  const [late, alerts] = await Promise.all([
+    findSchedules(user, { lt: toCalendarDate(new Date()) }),
+    findCoverageAlerts(user),
+  ]);
+  const due = [
+    ["overduePm", "/maintenance", late.filter((s) => s.kind === "PM").length],
+    ["overdueCal", "/maintenance", late.filter((s) => s.kind === "CALIBRATION").length],
+    ["expiring", "/maintenance/expiry", alerts.filter((a) => a.band !== "EXPIRED").length],
+  ] as const;
+
   return (
     <>
       <div>
@@ -39,6 +51,18 @@ export default async function DashboardPage() {
           </CardContent>
         </Card>
       </Link>
+      <div className="grid grid-cols-3 gap-2">
+        {due.map(([key, href, total]) => (
+          <Link key={key} href={href} className="block">
+            <Card className="h-full hover:bg-muted">
+              <CardContent className="p-3">
+                <p className="text-sm text-muted-foreground">{t(`dashboard.${key}`)}</p>
+                <p className="text-3xl font-bold">{total}</p>
+              </CardContent>
+            </Card>
+          </Link>
+        ))}
+      </div>
       <Card>
         <CardHeader>
           <CardTitle>{t("dashboard.equipment")}</CardTitle>

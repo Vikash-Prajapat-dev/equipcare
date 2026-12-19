@@ -10,6 +10,8 @@ vi.mock("@/lib/db", () => ({
   db: {
     asset: { count: vi.fn(async () => 0), findMany: vi.fn(async () => []), findFirst: nothing, findUnique: nothing },
     ticket: { count: vi.fn(async () => 0), findMany: vi.fn(async () => []), findFirst: nothing },
+    schedule: { count: vi.fn(async () => 0), findMany: vi.fn(async () => []) },
+    workOrder: { findFirst: nothing },
   },
 }));
 vi.mock("@/lib/assets", async (original) => ({
@@ -18,7 +20,13 @@ vi.mock("@/lib/assets", async (original) => ({
   updateAsset: work,
   setAssetPhoto: work,
 }));
-vi.mock("@/lib/ticket-service", async (original) => ({ ...(await original<object>()), updateTicket: work }));
+vi.mock("@/lib/maintenance", async (original) => ({
+  ...(await original<object>()),
+  createSchedule: work,
+  createCategorySchedules: work,
+  logWork: work,
+}));
+vi.mock("@/lib/ticket-service",async (original) => ({ ...(await original<object>()), updateTicket: work }));
 
 const assets = await import("./assets/route");
 const photo = await import("./assets/[id]/photo/route");
@@ -34,6 +42,9 @@ const request = (method: string, body?: object) =>
 
 const context = <T>(params: T) => ({ params: Promise.resolve(params) });
 
+const schedules = await import("./schedules/route");
+const workOrders = await import("./work-orders/route");
+
 /** name, call, roles allowed */
 const routes: [string, () => Promise<Response>, string[]][] = [
   ["GET assets", () => assets.GET(request("GET")), ["ADMIN", "ENGINEER", "HOD"]],
@@ -42,7 +53,10 @@ const routes: [string, () => Promise<Response>, string[]][] = [
   ["POST asset photo", () => photo.POST(request("POST"), context({ id: "a1" })), ["ADMIN", "ENGINEER"]],
   ["GET tickets", () => tickets.GET(request("GET")), ["ADMIN", "ENGINEER", "HOD"]],
   ["PATCH tickets", () => tickets.PATCH(request("PATCH", {})), ["ADMIN", "ENGINEER"]],
-  ["GET upload", () => uploads.GET(request("GET"), context({ name: "x.jpg" })), ["ADMIN", "ENGINEER", "HOD"]],
+  ["GET schedules", () => schedules.GET(request("GET")), ["ADMIN", "ENGINEER"]],
+  ["POST schedules", () => schedules.POST(request("POST", {})), ["ADMIN", "ENGINEER"]],
+  ["POST work order", () => workOrders.POST(request("POST", {})), ["ADMIN", "ENGINEER"]],
+  ["GET upload",() => uploads.GET(request("GET"), context({ name: "x.jpg" })), ["ADMIN", "ENGINEER", "HOD"]],
 ];
 
 beforeEach(() => {

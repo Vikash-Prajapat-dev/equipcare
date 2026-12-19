@@ -83,3 +83,61 @@ export function dueState(due: Date, today: Date, soonDays = 14): DueState {
   if (remaining < 0) return "OVERDUE";
   return remaining <= soonDays ? "DUE_SOON" : "OK";
 }
+
+/** Where a new schedule starts: a chosen date, else one interval after the last work or today. */
+export function startingDue(input: {
+  firstDue: Date | null;
+  lastDone: Date | null;
+  interval: Interval;
+  today: Date;
+}): Date {
+  return input.firstDue ?? addInterval(input.lastDone ?? input.today, input.interval);
+}
+
+/** The schedule after work done on `done`. Null when a later completion is already recorded. */
+export function completeSchedule(
+  lastDone: Date | null,
+  done: Date,
+  interval: Interval,
+): { lastDone: Date; nextDue: Date } | null {
+  if (lastDone && done < lastDone) return null;
+  return { lastDone: done, nextDue: nextDue(done, interval) };
+}
+
+/** How close an end date is: warranty and AMC alerts come 90, 60 and 30 days before. */
+export type ExpiryBand = "EXPIRED" | 30 | 60 | 90;
+
+export const EXPIRY_DAYS = 90;
+
+export function expiryBand(end: Date, today: Date): ExpiryBand | null {
+  const remaining = daysBetween(today, end);
+  if (remaining < 0) return "EXPIRED";
+  if (remaining <= 30) return 30;
+  if (remaining <= 60) return 60;
+  return remaining <= EXPIRY_DAYS ? 90 : null;
+}
+
+export interface CoverageAlert {
+  cover: "warranty" | "amc";
+  end: Date;
+  band: ExpiryBand;
+}
+
+/** The alerts one asset raises. An expired cover drops off after 90 days. */
+export function coverageAlerts(
+  asset: { warrantyEnd: Date | null; amcEnd: Date | null },
+  today: Date,
+): CoverageAlert[] {
+  const { warrantyEnd, amcEnd } = asset;
+  // A later AMC means the warranty ending needs no action.
+  const warranty = warrantyEnd && !(amcEnd && amcEnd > warrantyEnd) ? warrantyEnd : null;
+  return (
+    [
+      ["warranty", warranty],
+      ["amc", amcEnd],
+    ] as const
+  ).flatMap(([cover, end]) => {
+    const band = end && daysBetween(end, today) <= EXPIRY_DAYS ? expiryBand(end, today) : null;
+    return end && band !== null ? [{ cover, end, band }] : [];
+  });
+}

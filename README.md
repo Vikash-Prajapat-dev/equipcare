@@ -1,7 +1,7 @@
 # EquipCare
 
 Free, open-source medical equipment asset and maintenance tracker for hospitals.
-MIT licence. The full plan is in [`Spec.md`](Spec.md). **Status: Phase 3 of 7.**
+MIT licence. The full plan is in [`Spec.md`](Spec.md). **Status: Phase 4 of 7.**
 
 ## Run it
 
