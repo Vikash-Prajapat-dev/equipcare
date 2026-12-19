@@ -14,10 +14,10 @@ const { POST } = await import("./route");
 let address = 0;
 const nextAddress = () => `10.0.0.${++address}`;
 
-function report(body: object, ip = nextAddress(), headers: Record<string, string> = {}) {
+function report(body: object, ip = nextAddress(), headers: Record<string, string> = {}, tag = "EQ-000001") {
   const text = JSON.stringify(body);
   return POST(
-    new Request("http://hospital.test/api/public/assets/EQ-000001/faults", {
+    new Request(`http://hospital.test/api/public/assets/${tag}/faults`, {
       method: "POST",
       body: text,
       headers: {
@@ -28,7 +28,7 @@ function report(body: object, ip = nextAddress(), headers: Record<string, string
         ...headers,
       },
     }),
-    { params: Promise.resolve({ tag: "EQ-000001" }) },
+    { params: Promise.resolve({ tag }) },
   );
 }
 
@@ -45,7 +45,22 @@ describe("public fault report", () => {
     expect(await response.json()).toEqual({ ticket: { number: 7 } });
   });
 
-  it("allows 5 reports an hour from one address, then answers 429", async () => {
+  it("counts each device separately, so one broken ward can report them all", async () => {
+    const ip = nextAddress();
+    for (let i = 0; i < 5; i++) await report({ problem: "Broken" }, ip);
+    expect((await report({ problem: "Broken" }, ip)).status).toBe(429);
+    expect((await report({ problem: "Broken" }, ip, {}, "EQ-000002")).status).toBe(201);
+  });
+
+  it("does not count reports about equipment that does not exist", async () => {
+    const ip = nextAddress();
+    findUnique.mockResolvedValue(null);
+    for (let i = 0; i < 150; i++) await report({ problem: "Broken" }, ip, {}, `NO-${i}`);
+    findUnique.mockResolvedValue({ status: "IN_SERVICE" });
+    expect((await report({ problem: "Broken" }, nextAddress())).status).toBe(201);
+  });
+
+  it("allows 5 reports an hour from one address for a device, then answers 429", async () => {
     const ip = nextAddress();
     for (let i = 0; i < 5; i++) expect((await report({ problem: "Broken" }, ip)).status).toBe(201);
     const sixth = await report({ problem: "Broken" }, ip);

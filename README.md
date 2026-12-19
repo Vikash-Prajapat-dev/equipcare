@@ -39,7 +39,8 @@ hospital network, for example `http://192.168.1.10:3007`, then run
 fixed IP address first. Print from **Equipment > Print QR labels**.
 
 Anyone who can reach the server can report a fault by scanning a label. The
-limit is 5 reports an hour from one address.
+limit is 5 reports an hour from one address for each device, and 100 an hour in
+total.
 
 ## Develop
 

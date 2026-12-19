@@ -92,9 +92,12 @@ engineer is away.
 ### Public fault report
 
 - Anyone who can open `/a/<tag>` sees the name and location only.
-- 5 reports an hour from one address (`FAULT_REPORTS_PER_HOUR`), and 100 an hour
-  from everywhere together (`FAULT_REPORTS_PER_HOUR_TOTAL`), because an address
-  can be forged and a ticket can never be deleted.
+- 5 reports an hour from one address **for each device**
+  (`FAULT_REPORTS_PER_HOUR`). Section 7 says 5 per address, but Docker Desktop
+  can hide the caller's address, which would give the whole hospital 5 between
+  them. Agreed with the owner.
+- 100 an hour from everywhere together (`FAULT_REPORTS_PER_HOUR_TOTAL`), because
+  an address can be forged and a ticket can never be deleted.
 - Photos: JPEG, PNG or WebP up to 8 MB, checked by content, and visible only
   after login. They are stored as taken, including any location data a phone
   puts inside them.

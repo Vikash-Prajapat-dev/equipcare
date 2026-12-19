@@ -25,13 +25,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ tag
 
   const { tag } = await params;
   const ip = clientIp(request.headers);
-  if (!takeFaultSlot(ip)) return apiError(429, "REPORT_LIMIT", "Too many reports. Try again in an hour.");
-
   try {
-    // Look the device up first, so a wrong tag cannot fill the disk with photos.
+    // Look the device up first: a made-up tag must not use up the limit or fill the disk.
     const asset = await db.asset.findUnique({ where: { tag }, select: { status: true } });
     if (!asset) return apiError(404, "NOT_FOUND", "No such equipment");
     if (asset.status === "DECOMMISSIONED") return apiError(409, "DECOMMISSIONED", "This equipment is decommissioned");
+    if (!takeFaultSlot(ip, tag)) return apiError(429, "REPORT_LIMIT", "Too many reports. Try again in an hour.");
     const photoUrl = isPhoto(photo) ? await savePhoto(photo) : null;
     const ticket = await reportFault(tag, report.data, photoUrl, ip);
     return NextResponse.json({ ticket }, { status: 201 });
