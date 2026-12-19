@@ -265,6 +265,7 @@ async function main() {
             problem: pick(problems, i),
             urgency: plan.urgency,
             status: plan.status,
+            downStatus: resolvedAt ? null : (plan.takesAssetDown ?? null),
             assignedToId: plan.status === "OPEN" ? null : engineer.id,
             openedAt,
             resolvedAt,

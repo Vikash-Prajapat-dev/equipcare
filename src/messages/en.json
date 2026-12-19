@@ -11,7 +11,7 @@
     "appRunning": "App is running",
     "databaseOk": "Database is connected",
     "databaseDown": "Database is not reachable",
-    "note": "Equipment screens and tickets arrive in the next phases."
+    "note": "Maintenance schedules and reports arrive in the next phases."
   },
   "common": {
     "phone": "Phone number",
@@ -27,6 +27,8 @@
   },
   "nav": {
     "dashboard": "Dashboard",
+    "assets": "Equipment",
+    "tickets": "Tickets",
     "import": "Import",
     "departments": "Departments",
     "categories": "Categories",
@@ -40,7 +42,8 @@
   },
   "dashboard": {
     "hello": "Hello, {name}",
-    "equipment": "Equipment"
+    "equipment": "Equipment",
+    "openTickets": "Unfixed faults"
   },
   "roles": {
     "ADMIN": "Admin",
@@ -57,6 +60,138 @@
     "HIGH": "High risk",
     "MEDIUM": "Medium risk",
     "LOW": "Low risk"
+  },
+  "ticketStatus": {
+    "OPEN": "Open",
+    "ASSIGNED": "Assigned",
+    "IN_PROGRESS": "In progress",
+    "WAITING_PARTS": "Waiting for parts",
+    "RESOLVED": "Resolved",
+    "CLOSED": "Closed"
+  },
+  "urgency": {
+    "LOW": "Low",
+    "NORMAL": "Normal",
+    "HIGH": "High",
+    "CRITICAL": "Critical"
+  },
+  "scheduleKind": {
+    "PM": "Preventive maintenance",
+    "CALIBRATION": "Calibration"
+  },
+  "workKind": {
+    "REPAIR": "Repair",
+    "PM": "Preventive maintenance",
+    "CALIBRATION": "Calibration"
+  },
+  "intervalUnit": {
+    "DAYS": "Every {value, plural, one {# day} other {# days}}",
+    "MONTHS": "Every {value, plural, one {# month} other {# months}}"
+  },
+  "assets": {
+    "add": "Add equipment",
+    "edit": "Edit equipment",
+    "printLabels": "Print QR labels",
+    "label": "QR label",
+    "search": "Search",
+    "filter": "Show",
+    "all": "All",
+    "choose": "Choose…",
+    "count": "{count, plural, one {# item} other {# items}}",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {pages}",
+    "tag": "Tag",
+    "tagAuto": "Leave empty to number it automatically",
+    "make": "Make",
+    "model": "Model",
+    "serial": "Serial number",
+    "category": "Category",
+    "department": "Department",
+    "location": "Location",
+    "vendor": "Vendor",
+    "risk": "Risk class",
+    "riskFromCategory": "Use the category's risk class",
+    "status": "Status",
+    "purchaseDate": "Purchase date",
+    "cost": "Purchase cost (₹)",
+    "warrantyEnd": "Warranty ends",
+    "amcEnd": "AMC ends",
+    "details": "Details",
+    "photo": "Photo",
+    "uploadPhoto": "Upload photo",
+    "reportFault": "Report a fault",
+    "uptime30": "Uptime, last 30 days",
+    "downtime": "{hours, plural, =0 {No downtime} one {Out of use for # hour} other {Out of use for # hours}}",
+    "downtimeShort": "Out of use for less than an hour",
+    "schedules": "Maintenance and calibration",
+    "noSchedules": "No schedules yet.",
+    "nextDue": "Next due {date}",
+    "overdue": "Overdue",
+    "history": "Work done",
+    "noWork": "No work recorded yet.",
+    "totalCost": "Total maintenance and repair cost"
+  },
+  "labels": {
+    "title": "QR labels",
+    "print": "Print",
+    "a4": "A4 sheet",
+    "small": "50 × 25 mm labels",
+    "back": "Back to equipment",
+    "scan": "Scan to report a fault",
+    "address": "The codes open {url}",
+    "localhostWarning": "These labels would only work on this computer. Set APP_URL in the .env file to this computer's address on the hospital network, restart, then print.",
+    "capped": "Showing the first {max} of {total}. Filter the list to print the rest.",
+    "none": "No equipment to label."
+  },
+  "report": {
+    "back": "Back",
+    "problem": "What is wrong?",
+    "common": {
+      "power": "Does not power on",
+      "alarm": "Alarm keeps sounding",
+      "screen": "Screen is blank",
+      "readings": "Readings look wrong",
+      "noise": "Unusual noise",
+      "damaged": "Cable or part damaged"
+    },
+    "urgency": "How urgent?",
+    "photo": "Photo (optional)",
+    "name": "Your name (optional)",
+    "phone": "Your phone (optional)",
+    "send": "Send report",
+    "sending": "Sending…",
+    "done": "Fault reported. Ticket #{number}.",
+    "doneHint": "If a patient needs this device now, use a spare and call the biomedical team.",
+    "decommissioned": "This equipment has been taken out of service for good.",
+    "staffLogin": "Staff log in"
+  },
+  "tickets": {
+    "empty": "No faults reported.",
+    "opened": "Reported",
+    "reportedBy": "Reported by",
+    "anonymous": "Not given",
+    "publicReport": "Fault form",
+    "assignee": "Assigned to",
+    "unassigned": "Nobody yet",
+    "holdsDown": "The equipment is out of use because of this fault.",
+    "update": "Update this ticket",
+    "newStatus": "New status",
+    "keepStatus": "{status} (no change)",
+    "condition": "Can the device be used?",
+    "conditionNow": "Condition of the device now",
+    "conditions": {
+      "IN_SERVICE": "Yes, it is usable",
+      "UNDER_REPAIR": "No, under repair",
+      "OUT_OF_SERVICE": "No, out of service"
+    },
+    "noChange": "No change",
+    "wasDown": "Was the device unusable while this fault was open?",
+    "wasDownYes": "Yes, it could not be used",
+    "wasDownNo": "No, it stayed usable",
+    "note": "Note (optional)",
+    "resolutionNote": "What was done",
+    "history": "History"
   },
   "account": {
     "title": "My account",
@@ -92,7 +227,7 @@
   },
   "errors": {
     "invalid": "Check the values and try again.",
-    "duplicate": "That name or phone number is already in use.",
+    "duplicate": "That name, tag or phone number is already in use.",
     "bad_phone": "Enter a 10-digit mobile number.",
     "password_rules": "Use at least 8 characters.",
     "wrong_password": "The current password is wrong.",
@@ -103,7 +238,22 @@
     "invalid_login": "Wrong phone number or password.",
     "rate_limited": "Too many tries. Wait 15 minutes.",
     "file_too_large": "The file must be 2 MB or smaller.",
-    "import_failed": "The file could not be read. Choose it again."
+    "import_failed": "The file could not be read. Choose it again.",
+    "archived_choice": "That choice is archived. Pick another.",
+    "duplicate_device": "This device (make, model, serial) is already listed.",
+    "forbidden": "Only an admin can do that.",
+    "not_found": "That record was not found.",
+    "stale": "Someone else changed this ticket. Reload the page.",
+    "bad_move": "That change is not allowed from the current status.",
+    "open_tickets": "Deal with the unfixed faults on their tickets first.",
+    "resolution_required": "Write what was done.",
+    "condition_required": "Say whether the device can be used.",
+    "was_down_required": "Say whether the device was unusable.",
+    "assignee_required": "Choose who it is assigned to.",
+    "bad_photo": "Choose a JPEG, PNG or WebP photo.",
+    "photo_too_large": "The photo must be 8 MB or smaller.",
+    "report_limit": "Too many reports from here. Try again in an hour, or call the biomedical team.",
+    "network": "Could not reach the server. Check the Wi-Fi and try again."
   },
   "import": {
     "title": "Import equipment from CSV",

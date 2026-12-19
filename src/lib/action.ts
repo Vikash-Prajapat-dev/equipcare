@@ -3,16 +3,12 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import type { ActionState } from "@/components/action-form";
+import { FormError } from "@/lib/errors";
 import type { Permission } from "@/lib/permissions";
 import { clientIp } from "@/lib/request";
 import { requireUser, type CurrentUser } from "@/lib/session";
 
-/** A refusal the user should see. `code` is a key under "errors". */
-export class FormError extends Error {
-  constructor(public code: string) {
-    super(code);
-  }
-}
+export { FormError };
 
 export const nameSchema = z.string().trim().min(1).max(120);
 export const idSchema = z.string().min(1).max(40);

@@ -58,6 +58,47 @@ must therefore drop and rebuild the database (`prisma migrate reset`).
 
 `GET /api/health` needs no login because Docker calls it. It returns no data.
 
+## Phase 3
+
+### Who may do what with tickets
+
+Section 7 lists tickets for the engineer and, read only, the department head.
+Admins can also read and move tickets, so a hospital is never stuck when its one
+engineer is away.
+
+### Tickets and downtime
+
+- Moves: open → assigned, in progress or resolved; assigned → in progress,
+  waiting for parts or resolved; in progress ↔ waiting for parts, and either →
+  resolved; resolved → closed, or back to in progress; closed is final.
+- A public report never marks equipment as down, so nobody without a login can
+  create downtime. The engineer says whether the device can be used.
+- When the engineer marks it unusable, downtime counts from the time the fault
+  was reported, not from when work began. A reopened ticket counts from the
+  reopening.
+- A ticket resolved without ever being marked asks "was the device unusable
+  while this fault was open?", so a quick fix still shows its outage.
+- Equipment stays down while any unfixed ticket holds it down.
+- `ticket.down_status` (added) records that hold.
+
+### Equipment register
+
+- The tag never changes, because it is printed on the device.
+- Engineers and admins edit; only an admin can decommission or bring back.
+  Equipment with unfixed faults cannot be decommissioned.
+- The department follows the chosen location.
+- CSV export arrives with the other exports in Phase 5.
+
+### Public fault report
+
+- Anyone who can open `/a/<tag>` sees the name and location only.
+- 5 reports an hour from one address (`FAULT_REPORTS_PER_HOUR`), and 100 an hour
+  from everywhere together (`FAULT_REPORTS_PER_HOUR_TOTAL`), because an address
+  can be forged and a ticket can never be deleted.
+- Photos: JPEG, PNG or WebP up to 8 MB, checked by content, and visible only
+  after login. They are stored as taken, including any location data a phone
+  puts inside them.
+
 ## Phase 2
 
 ### Logins

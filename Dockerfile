@@ -16,6 +16,7 @@ RUN npm run build
 
 FROM base AS runner
 ENV NODE_ENV=production
+ENV UPLOAD_DIR=/data/uploads
 # A hospital LAN may have no internet: stop tools from trying to reach it.
 ENV NEXT_IGNORE_INCORRECT_LOCKFILE=1 NPM_CONFIG_UPDATE_NOTIFIER=false PRISMA_HIDE_UPDATE_MESSAGE=1 CHECKPOINT_DISABLE=1
 COPY --from=deps /app/node_modules ./node_modules

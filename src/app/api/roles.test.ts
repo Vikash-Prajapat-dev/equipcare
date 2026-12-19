@@ -1,0 +1,70 @@
+/** Every private route, for every role (SPEC.md section 10). */
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const getCurrentUser = vi.fn();
+const work = vi.fn();
+const nothing = vi.fn(async () => null);
+
+vi.mock("@/lib/session", () => ({ getCurrentUser }));
+vi.mock("@/lib/db", () => ({
+  db: {
+    asset: { count: vi.fn(async () => 0), findMany: vi.fn(async () => []), findFirst: nothing, findUnique: nothing },
+    ticket: { count: vi.fn(async () => 0), findMany: vi.fn(async () => []), findFirst: nothing },
+  },
+}));
+vi.mock("@/lib/assets", async (original) => ({
+  ...(await original<object>()),
+  createAsset: work,
+  updateAsset: work,
+  setAssetPhoto: work,
+}));
+vi.mock("@/lib/ticket-service", async (original) => ({ ...(await original<object>()), updateTicket: work }));
+
+const assets = await import("./assets/route");
+const photo = await import("./assets/[id]/photo/route");
+const tickets = await import("./tickets/route");
+const uploads = await import("./uploads/[name]/route");
+
+const request = (method: string, body?: object) =>
+  new Request("http://hospital.test/api", {
+    method,
+    headers: { host: "hospital.test", "content-type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+
+const context = <T>(params: T) => ({ params: Promise.resolve(params) });
+
+/** name, call, roles allowed */
+const routes: [string, () => Promise<Response>, string[]][] = [
+  ["GET assets", () => assets.GET(request("GET")), ["ADMIN", "ENGINEER", "HOD"]],
+  ["POST assets", () => assets.POST(request("POST", {})), ["ADMIN", "ENGINEER"]],
+  ["PATCH assets", () => assets.PATCH(request("PATCH", { id: "a1" })), ["ADMIN", "ENGINEER"]],
+  ["POST asset photo", () => photo.POST(request("POST"), context({ id: "a1" })), ["ADMIN", "ENGINEER"]],
+  ["GET tickets", () => tickets.GET(request("GET")), ["ADMIN", "ENGINEER", "HOD"]],
+  ["PATCH tickets", () => tickets.PATCH(request("PATCH", {})), ["ADMIN", "ENGINEER"]],
+  ["GET upload", () => uploads.GET(request("GET"), context({ name: "x.jpg" })), ["ADMIN", "ENGINEER", "HOD"]],
+];
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  work.mockResolvedValue({ id: "a1", tag: "EQ-000001" });
+});
+
+describe.each(routes)("%s", (_name, call, allowed) => {
+  it("answers 401 without a login", async () => {
+    getCurrentUser.mockResolvedValue(null);
+    expect((await call()).status).toBe(401);
+    expect(work).not.toHaveBeenCalled();
+  });
+
+  it.each(["ADMIN", "ENGINEER", "HOD"])("applies the rule for %s", async (role) => {
+    getCurrentUser.mockResolvedValue({ id: "u1", role, departmentId: "d1" });
+    const { status } = await call();
+    if (allowed.includes(role)) {
+      expect([401, 403]).not.toContain(status);
+    } else {
+      expect(status).toBe(403);
+      expect(work).not.toHaveBeenCalled();
+    }
+  });
+});

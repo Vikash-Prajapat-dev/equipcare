@@ -6,6 +6,7 @@ node_modules
 !.env.example
 data
 backups
+uploads
 coverage
 test-results
 playwright-report

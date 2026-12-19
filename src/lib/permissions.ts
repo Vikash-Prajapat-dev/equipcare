@@ -7,6 +7,12 @@ const permissions = {
   "users:manage": ["ADMIN"],
   "setup:manage": ["ADMIN"],
   "assets:import": ["ADMIN"],
+  "assets:view": ["ADMIN", "ENGINEER", "HOD"],
+  "assets:edit": ["ADMIN", "ENGINEER"],
+  "assets:decommission": ["ADMIN"],
+  "labels:print": ["ADMIN", "ENGINEER"],
+  "tickets:view": ["ADMIN", "ENGINEER", "HOD"],
+  "tickets:work": ["ADMIN", "ENGINEER"],
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof permissions;

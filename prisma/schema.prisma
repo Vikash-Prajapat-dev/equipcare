@@ -204,6 +204,8 @@ model Ticket {
   problem       String
   urgency       Urgency      @default(NORMAL)
   status        TicketStatus @default(OPEN)
+  /// Set while this unresolved ticket holds its equipment out of use.
+  downStatus    AssetStatus? @map("down_status")
   assignedToId  String?      @map("assigned_to")
   openedAt      DateTime     @default(now()) @map("opened_at") @db.Timestamptz(3)
   resolvedAt    DateTime?    @map("resolved_at") @db.Timestamptz(3)

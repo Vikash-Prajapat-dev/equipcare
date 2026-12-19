@@ -1,7 +1,7 @@
 # EquipCare
 
 Free, open-source medical equipment asset and maintenance tracker for hospitals.
-MIT licence. The full plan is in [`Spec.md`](Spec.md). **Status: Phase 2 of 7.**
+MIT licence. The full plan is in [`Spec.md`](Spec.md). **Status: Phase 3 of 7.**
 
 ## Run it
 
@@ -30,6 +30,16 @@ Open <http://localhost:3007>. The health check is at
 
 Change `POSTGRES_PASSWORD` (and the same password in `DATABASE_URL`) in `.env`
 before the first start if the computer will hold real data.
+
+## QR labels on your network
+
+Before printing labels, set `APP_URL` in `.env` to this computer's address on the
+hospital network, for example `http://192.168.1.10:3007`, then run
+`docker compose up -d`. The codes contain that address, so give the computer a
+fixed IP address first. Print from **Equipment > Print QR labels**.
+
+Anyone who can reach the server can report a fault by scanning a label. The
+limit is 5 reports an hour from one address.
 
 ## Develop
 

@@ -13,6 +13,8 @@ services:
       UPLOAD_DIR: ${UPLOAD_DIR:-/data/uploads}
       DEMO_MODE: ${DEMO_MODE:-false}
       SEED_PASSWORD: ${SEED_PASSWORD:-}
+      FAULT_REPORTS_PER_HOUR: ${FAULT_REPORTS_PER_HOUR:-5}
+      FAULT_REPORTS_PER_HOUR_TOTAL: ${FAULT_REPORTS_PER_HOUR_TOTAL:-100}
     volumes:
       - uploads:/data/uploads
       - secrets:/data/secrets
