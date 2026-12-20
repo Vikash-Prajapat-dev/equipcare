@@ -11,6 +11,9 @@ Keep every device working and every service on time.
 - **English and Hindi**, built for phones, works on a hospital network without
   internet. No patient data.
 
+**Live demo** (invented data, reset every night): <https://equipcare-two.vercel.app>
+Log in with a number shown on the login page. Please do not type real names.
+
 MIT licence. The full plan is in [`Spec.md`](Spec.md), and choices made along the
 way are in [`DECISIONS.md`](DECISIONS.md).
 
