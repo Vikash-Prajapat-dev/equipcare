@@ -34,7 +34,7 @@ numbers into fault reports or notes.
 Open a terminal (PowerShell on Windows) and run:
 
 ```sh
-git clone https://github.com/your-username/equipcare
+git clone https://github.com/Vikash-Prajapat-dev/equipcare
 cd equipcare
 cp .env.example .env
 ```

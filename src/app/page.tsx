@@ -41,7 +41,7 @@ export default async function LandingPage() {
   const name = (await getTranslations("app"))("name");
   const login = (await getTranslations("login"))("submit");
   const demoUrl = isDemo() ? "/login" : process.env.DEMO_URL || null;
-  const repo = (process.env.REPO_URL || "https://github.com/your-username/equipcare").replace(/\/+$/, "");
+  const repo = (process.env.REPO_URL || "https://github.com/Vikash-Prajapat-dev/equipcare").replace(/\/+$/, "");
   const qr = await QRCode.toString("EQ-000003", { type: "svg", margin: 1 });
 
   return (
@@ -175,7 +175,9 @@ export default async function LandingPage() {
           GitHub
         </a>
         <span>{t("licence")}</span>
-        <span>{t("contact")}</span>
+        <a href={`${repo}/issues`} className="py-2 underline">
+          {t("contact")}
+        </a>
       </footer>
     </div>
   );
