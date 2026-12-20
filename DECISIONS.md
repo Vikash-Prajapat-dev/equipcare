@@ -235,3 +235,15 @@ engineer is away.
   of 4. Measure again on the deployed demo.
 - Page titles and descriptions go in `<head>` for every visitor, and the
   stylesheet is inlined (`next.config.ts`).
+
+## Phase 7
+
+- End-to-end tests run only against a throwaway copy (`e2e/compose.yml`, port
+  3917, database in memory). The address is fixed so they cannot be pointed at a
+  real installation, whose records could not be deleted afterwards.
+- They run on a phone-sized screen (Pixel 7) in Chromium only. iPhone Safari is
+  on the hand checklist.
+- The fault-report and record-work forms stay disabled until the page's scripts
+  have loaded, so the browser cannot send them itself and lose what was typed.
+- "Fault report in under 20 seconds on a mid-range phone" cannot be tested
+  automatically. It is on the hand checklist.

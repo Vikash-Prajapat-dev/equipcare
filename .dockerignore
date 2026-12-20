@@ -10,3 +10,4 @@ uploads
 coverage
 test-results
 playwright-report
+e2e/.auth

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { useHydrated } from "@/components/use-hydrated";
 import { Field, Input } from "@/components/ui/field";
 
 const errorKeys = [
@@ -41,6 +42,7 @@ export function WorkForm({
   const [parts, setParts] = useState<(typeof emptyPart)[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const ready = useHydrated();
 
   const setPart = (index: number, change: Partial<typeof emptyPart>) =>
     setParts(parts.map((part, i) => (i === index ? { ...part, ...change } : part)));
@@ -85,6 +87,7 @@ export function WorkForm({
 
   return (
     <form onSubmit={save} className="flex max-w-md flex-col gap-4">
+      <fieldset disabled={!ready} className="contents">
       <Field label={t("work.date")}>
         <Input type="date" name="doneDate" required max={today} defaultValue={today} />
       </Field>
@@ -172,6 +175,7 @@ export function WorkForm({
       <Button type="submit" disabled={busy} className="self-start">
         {t("common.save")}
       </Button>
+      </fieldset>
     </form>
   );
 }

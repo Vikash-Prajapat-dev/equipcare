@@ -1,0 +1,40 @@
+# A throwaway copy of the app for the end-to-end tests (npm run test:e2e).
+# Its database lives in memory. Every value here is test-only.
+name: equipcare-e2e
+
+services:
+  app:
+    build: ..
+    ports:
+      - "127.0.0.1:3917:3007"
+    environment:
+      DATABASE_URL: postgresql://equipcare:e2e-only@db:5432/equipcare
+      APP_URL: http://127.0.0.1:3917
+      UPLOAD_DIR: /data/uploads
+      SEED_PASSWORD: E2e-only-password
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3007/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: equipcare
+      POSTGRES_PASSWORD: e2e-only
+      POSTGRES_DB: equipcare
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U equipcare -d equipcare"]
+      interval: 3s
+      timeout: 5s
+      retries: 30

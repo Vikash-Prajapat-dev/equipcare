@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { useHydrated } from "@/components/use-hydrated";
 import { Field, Input } from "@/components/ui/field";
 
 const common = ["power", "alarm", "screen", "readings", "noise", "damaged"] as const;
@@ -20,6 +21,7 @@ export function ReportForm({ tag, demo }: { tag: string; demo: boolean }) {
   const [ticket, setTicket] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const ready = useHydrated();
 
   async function send(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -49,6 +51,7 @@ export function ReportForm({ tag, demo }: { tag: string; demo: boolean }) {
 
   return (
     <form onSubmit={send} className="flex flex-col gap-4">
+      <fieldset disabled={!ready} className="contents">
       {/* One tap fills in the usual problems, so reporting takes seconds. */}
       <div className="flex flex-wrap gap-2">
         {common.map((key) => (
@@ -104,6 +107,7 @@ export function ReportForm({ tag, demo }: { tag: string; demo: boolean }) {
       <Button type="submit" disabled={busy} className="h-14 text-lg">
         {busy ? t("report.sending") : t("report.send")}
       </Button>
+      </fieldset>
     </form>
   );
 }

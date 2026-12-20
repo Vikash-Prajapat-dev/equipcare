@@ -6,6 +6,7 @@ const work = vi.fn();
 const nothing = vi.fn(async () => null);
 
 vi.mock("@/lib/session", () => ({ getCurrentUser }));
+vi.mock("@/lib/import/run", () => ({ importAssets: work, MAX_BYTES: 2 * 1024 * 1024 }));
 vi.mock("@/lib/db", () => ({
   db: {
     asset: { count: vi.fn(async () => 0), findMany: vi.fn(async () => []), findFirst: nothing, findUnique: nothing },
@@ -38,6 +39,8 @@ vi.mock("@/lib/report-service", async (original) => ({
 vi.mock("@/lib/ticket-service",async (original) => ({ ...(await original<object>()), updateTicket: work }));
 
 const assets = await import("./assets/route");
+const importCsv = await import("./assets/import/route");
+const template = await import("./assets/import/template/route");
 const photo = await import("./assets/[id]/photo/route");
 const tickets = await import("./tickets/route");
 const uploads = await import("./uploads/[name]/route");
@@ -74,6 +77,8 @@ const routes: [string, () => Promise<Response>, string[]][] = [
     () => reports.GET(request("GET"), context({ report })),
     ["ADMIN", "ENGINEER", "HOD"],
   ]),
+  ["POST asset import", () => importCsv.POST(request("POST", {})), ["ADMIN"]],
+  ["GET import template", () => template.GET(), ["ADMIN"]],
   ["GET assets.csv", () => assetExport.GET(request("GET")), ["ADMIN"]],
   ["GET user export", () => userExport.GET(request("GET"), context({ id: "u2" })), ["ADMIN"]],
   ["GET upload",() =>uploads.GET(request("GET"), context({ name: "x.jpg" })), ["ADMIN", "ENGINEER", "HOD"]],

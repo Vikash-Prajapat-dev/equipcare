@@ -1,7 +1,18 @@
 # EquipCare
 
 Free, open-source medical equipment asset and maintenance tracker for hospitals.
-MIT licence. The full plan is in [`Spec.md`](Spec.md). **Status: Phase 6 of 7.**
+Keep every device working and every service on time.
+
+- **QR labels:** scan one to report a fault in seconds, with no login.
+- **Fault tickets** from report to closed, with times that feed uptime.
+- **Maintenance and calibration** schedules, checklists, overdue lists.
+- **Warranty and AMC** alerts 90, 60 and 30 days before.
+- **Reports and audit pack:** uptime, repeat failures, cost, printable history.
+- **English and Hindi**, built for phones, works on a hospital network without
+  internet. No patient data.
+
+MIT licence. The full plan is in [`Spec.md`](Spec.md), and choices made along the
+way are in [`DECISIONS.md`](DECISIONS.md).
 
 ## Run it
 
@@ -22,34 +33,15 @@ docker compose exec app npx prisma db seed
 docker compose exec app npm run create-admin -- --phone 9876543210 --name "Your Name" --hospital "Your Hospital"
 ```
 
-Log in at <http://localhost:3007/login>. If an admin forgets the password, run
-the `create-admin` command with `--phone` and `--reset`.
+Open <http://localhost:3007> and log in at <http://localhost:3007/login>. The
+health check is at <http://localhost:3007/api/health>.
 
-Open <http://localhost:3007>. The health check is at
-<http://localhost:3007/api/health>.
+**Installing it in a hospital?** Follow [`ADMIN_GUIDE.md`](ADMIN_GUIDE.md): the
+settings to change first, QR labels, users, backups, restore and updates.
 
-Change `POSTGRES_PASSWORD` (and the same password in `DATABASE_URL`) in `.env`
-before the first start if the computer will hold real data.
-
-## QR labels on your network
-
-Before printing labels, set `APP_URL` in `.env` to this computer's address on the
-hospital network, for example `http://192.168.1.10:3007`, then run
-`docker compose up -d`. The codes contain that address, so give the computer a
-fixed IP address first. Print from **Equipment > Print QR labels**.
-
-Anyone who can reach the server can report a fault by scanning a label. The
-limit is 5 reports an hour from one address for each device, and 100 an hour in
-total.
-
-## Phones
-
-Staff can scan a label with the phone's own camera, or open **Scan** in the app
-and take a photo of the label or type its number.
-
-Browsers give a live camera view, and let the app be installed to the home
-screen, only over HTTPS (or on `localhost`). On a plain `http://` hospital
-address the photo and typing options still work.
+The demo data is one invented hospital: 6 departments, 80 pieces of equipment,
+20 fault tickets and their maintenance schedules, some overdue. Dates are set
+relative to the day you load it.
 
 ## Public demo
 
@@ -59,33 +51,42 @@ and switches off file uploads and changes to users and passwords. Seed it with a
 it; it refuses any database holding real data. The GitHub workflow
 `demo-reset.yml` runs this every night once its two secrets are set.
 
-## Backups
-
-Set `BACKUP_PASSPHRASE` in `.env` (12 characters or more) and run
-`docker compose up -d`. **No backups are taken without it.** Keep a copy of the
-passphrase away from this computer: nobody can read the backups without it.
-
-Each night at 2 am, or when the computer is next on, the database and uploads are
-written to the `backups` folder as one encrypted file, and kept 14 days. Copy
-that folder to another computer or a USB drive regularly: a backup on the same
-disk does not survive the disk. The admin's dashboard warns when backups stop.
-
-```sh
-docker compose run --rm backup now     # back up immediately
-docker compose run --rm backup list
-docker compose stop app
-docker compose run --rm backup restore equipcare-YYYYMMDD-HHMMSS.tar.gpg --yes
-docker compose up -d
-```
-
-A restore keeps the records it replaces, in a database named
-`before_restore_<time>`.
-
 ## Develop
+
+Needs Node 22.
 
 ```sh
 npm install
-npm test
+npm test                 # unit and API role tests (Vitest)
 npm run typecheck
 npm run lint
 ```
+
+On Windows, add packages with `npx npm@10 install`, so that `package-lock.json`
+stays readable by the Node 22 image.
+
+### End-to-end tests
+
+```sh
+npx playwright install chromium    # once
+npm run test:e2e
+```
+
+This builds a throwaway copy of the app on <http://127.0.0.1:3917> with its
+database in memory, loads the demo data, runs the Playwright tests on a
+phone-sized screen and removes the copy. It does not touch your own data. Set
+`E2E_KEEP=1` to leave the copy running afterwards.
+
+GitHub Actions runs all of the above on every push to `main` and every pull
+request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+
+### Layout
+
+| Path | What is there |
+| --- | --- |
+| `src/app` | Screens and API routes (Next.js App Router) |
+| `src/lib` | Rules and database work; `schedule.ts`, `uptime.ts`, `tickets.ts` are pure functions |
+| `src/messages` | English and Hindi text |
+| `prisma` | Schema, migrations, seed data |
+| `e2e` | End-to-end tests |
+| `docker` | Start script and backup container |
